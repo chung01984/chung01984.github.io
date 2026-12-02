@@ -8,7 +8,9 @@ layout: default
   <p class="meta">{{ page.medium }}{% if page.medium and page.year %} · {% endif %}{{ page.year }}</p>
   {% endif %}
 
-  <img class="hero" src="{{ page.image | relative_url }}" alt="{{ page.title }}" />
+  <div class="hero-wrap">
+    <img class="hero" src="{{ page.image | relative_url }}" alt="{{ page.title }}"{% if page.width %} width="{{ page.width }}" height="{{ page.height }}"{% endif %} />
+  </div>
 
   {% if page.tags %}
   <div class="tags">

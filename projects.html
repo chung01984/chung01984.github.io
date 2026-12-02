@@ -10,7 +10,7 @@ permalink: /projects/
   <a class="project" href="{{ p.url | relative_url }}">
     <div class="project-head">
       <h3>{{ p.title }}</h3>
-      <span class="arrow">↗</span>
+      <span class="arrow">{% include arrow.html %}</span>
     </div>
     <p>{{ p.summary }}</p>
     {% if p.tags %}

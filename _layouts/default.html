@@ -16,6 +16,7 @@
 
   <script>
     // Apply saved/system theme before paint to avoid a flash
+    document.documentElement.classList.add("js");
     (function () {
       var theme = null;
       try { theme = localStorage.getItem("theme"); } catch (e) {}
