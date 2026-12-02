@@ -11,7 +11,7 @@
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
       --skeleton: #efeeec;
       --skeleton-hi: #f8f7f6;
-      --arrow-blue: #1a73ff;   /* electric blue for all arrows, same in light and dark */
+      --arrow-blue: #1e8fff;   /* electric blue for all arrows, same in light and dark */
       --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     }
 
@@ -78,6 +78,8 @@
       padding: 5rem 2rem 4rem;
       display: grid;
       grid-template-columns: 280px 1fr;
+      grid-template-rows: 1fr auto;   /* content, then footer */
+      min-height: 100vh;              /* footer sits at the bottom of the window on short pages */
       gap: 4rem;
     }
 
@@ -274,7 +276,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 0.5rem 1.5rem;
-      margin-top: 2rem;
+      align-self: end;
       padding-top: 2rem;
       border-top: 1px solid var(--border);
       font-size: 0.82rem;
@@ -331,6 +333,11 @@
       padding: 0;
       font: inherit;
       color: inherit;
+      transition: transform 0.3s var(--ease);
+    }
+    .tile:hover {
+      transform: scale(1.02);
+      z-index: 2;
     }
     .tile img {
       width: 100%;
@@ -338,7 +345,6 @@
       display: block;
       transition: transform 0.5s var(--ease);
     }
-    .tile:hover img { transform: scale(1.03); }
 
     /* Arrow for pieces that have their own page: top-right corner.
        Works like the Projects arrows: gray at rest; on hover it turns electric blue and nudges up-right,
@@ -347,12 +353,12 @@
       position: absolute;
       top: 0;
       right: 0;
-      width: 84px;
-      height: 84px;
+      width: 56px;
+      height: 56px;
       display: flex;
       align-items: flex-start;
       justify-content: flex-end;
-      padding: 0.65rem 0.75rem;
+      padding: 0.5rem 0.55rem;
       z-index: 1;
       isolation: isolate;
       color: var(--muted);          /* same resting color as the Projects arrows */
@@ -364,13 +370,13 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: radial-gradient(circle at top right, rgba(0, 0, 0, 0.35), transparent 65%);
+      background: radial-gradient(circle at top right, rgba(0, 0, 0, 0.3), transparent 70%);
       opacity: 0;
       transition: opacity 0.35s var(--ease);
     }
     .tile-arrow .arrow-icon {
-      width: 18px;
-      height: 18px;
+      width: 14px;
+      height: 14px;
       filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.6));
       transition: transform 0.25s var(--ease);
     }
@@ -467,6 +473,7 @@
     @media (max-width: 800px) {
       .container {
         grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
         gap: 3rem;
         padding-top: 4.5rem;
       }
