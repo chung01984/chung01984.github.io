@@ -1,6 +1,7 @@
 # Site settings
 title: Eujin C.
 tagline: Electrical Engineer
+location: Greater Chicago Area   # shown in the footer
 description: Electrical engineer focused on embedded systems and firmware development.
 url: "https://ejkc03.github.io"
 baseurl: ""

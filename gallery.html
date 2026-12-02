@@ -17,14 +17,12 @@ permalink: /gallery/
   <!-- Has its own page: clicking opens the page -->
   <a class="tile has-page" href="{{ item.page | relative_url }}" data-type="{{ item.type }}" data-placeholder="{{ file }}" aria-label="{{ item.title }}">
     <img src="{{ item.src | relative_url }}" alt="{{ item.title }}" loading="lazy"{% if item.width %} width="{{ item.width }}" height="{{ item.height }}"{% endif %} />
-    <span class="label">{{ item.title }}</span>
     <span class="tile-arrow">{% include arrow.html %}</span>
   </a>
   {% else %}
   <!-- No page: clicking opens the lightbox -->
   <button class="tile" data-type="{{ item.type }}" data-placeholder="{{ file }}" aria-label="View {{ item.title }}">
     <img src="{{ item.src | relative_url }}" alt="{{ item.title }}" loading="lazy"{% if item.width %} width="{{ item.width }}" height="{{ item.height }}"{% endif %} />
-    <span class="label">{{ item.title }}</span>
   </button>
   {% endif %}
   {% endfor %}

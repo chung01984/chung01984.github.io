@@ -78,7 +78,15 @@
       </div>
     </main>
 
-    <footer>© <span id="year"></span> {{ site.title }}</footer>
+    <footer>
+      {% if site.location %}
+      <span class="location">
+        <span class="pin" aria-hidden="true">📍</span>
+        {{ site.location }}
+      </span>
+      {% endif %}
+      <span>© <span id="year"></span> {{ site.title }}</span>
+    </footer>
   </div>
 
   <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
