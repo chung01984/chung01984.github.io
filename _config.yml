@@ -24,10 +24,14 @@ socials:
     icon: /assets/youtube.svg
 
 # Projects: one Markdown file per project in _projects/
+# Artwork pages: one Markdown file per piece in _artwork/ (only for pieces that get their own page)
 collections:
   projects:
     output: true
     permalink: /projects/:name/
+  artwork:
+    output: true
+    permalink: /gallery/:name/
 
 defaults:
   - scope:
@@ -35,6 +39,11 @@ defaults:
       type: projects
     values:
       layout: project
+  - scope:
+      path: ""
+      type: artwork
+    values:
+      layout: artwork
 
 markdown: kramdown
 

@@ -1,10 +1,16 @@
 # Gallery entries — newest first.
 # Put the image in assets/gallery/ and add an entry here.
 # type: art  or  photo
+#
+# Optional: page — link the piece to its own page (shows the blue ↗ arrow).
+#   1. Create _artwork/<name>.md (copy _artwork/artwork-one.md)
+#   2. Add  page: /gallery/<name>/  to the entry below
+# Pieces without a page open in the lightbox instead.
 
 - src: /assets/gallery/art-1.jpg
   title: Artwork One
   type: art
+  page: /gallery/artwork-one/
 
 - src: /assets/gallery/photo-1.jpg
   title: Photo One

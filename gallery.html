@@ -12,12 +12,23 @@ permalink: /gallery/
 <div class="gallery-grid" id="galleryGrid">
   {% for item in site.data.gallery %}
   {% assign file = item.src | split: "/" | last %}
-  <button class="tile" data-type="{{ item.type }}" data-placeholder="{{ file }}">
+  {% if item.page %}
+  <!-- Has its own page: clicking opens the page -->
+  <a class="tile has-page" href="{{ item.page | relative_url }}" data-type="{{ item.type }}" data-placeholder="{{ file }}" aria-label="{{ item.title }}">
     <img src="{{ item.src | relative_url }}" alt="{{ item.title }}" loading="lazy" />
-    <span class="label">{{ item.title }}</span>
+    <span class="tile-arrow" aria-hidden="true">↗</span>
+  </a>
+  {% else %}
+  <!-- No page: clicking opens the lightbox -->
+  <button class="tile" data-type="{{ item.type }}" data-placeholder="{{ file }}" aria-label="View {{ item.title }}">
+    <img src="{{ item.src | relative_url }}" alt="{{ item.title }}" loading="lazy" />
   </button>
+  {% endif %}
   {% endfor %}
 </div>
+
+<!-- Shows 24 pieces at a time. Change data-step to adjust. -->
+<button class="load-more" id="galleryMore" data-step="24" hidden>Load more</button>
 
 <!-- Lightbox -->
 <div class="lightbox" id="lightbox" aria-hidden="true">
@@ -25,7 +36,7 @@ permalink: /gallery/
   <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
   <figure>
     <img id="lbImg" alt="" />
-    <figcaption id="lbCaption"></figcaption>
+    <figcaption><span id="lbCaption"></span><span class="lb-count" id="lbCount"></span></figcaption>
   </figure>
   <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
 </div>

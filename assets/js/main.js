@@ -29,7 +29,32 @@ document.getElementById("year").textContent = new Date().getFullYear();
   img.src = link.getAttribute("href");
 })();
 
-// ----- Gallery (only runs on the Gallery page) -----
+// ----- Load more: shows `step` items at a time, button hides when all are shown -----
+function makePager(items, button, matches) {
+  var step = parseInt(button.dataset.step, 10) || 24;
+  var shown = step;
+  matches = matches || function () { return true; };
+
+  function update() {
+    var matched = items.filter(matches);
+    items.forEach(function (el) { el.classList.add("hidden"); });
+    matched.forEach(function (el, i) { el.classList.toggle("hidden", i >= shown); });
+    button.hidden = matched.length <= shown;
+  }
+
+  button.addEventListener("click", function () { shown += step; update(); });
+  update();
+  return { reset: function () { shown = step; update(); } };
+}
+
+// ----- Projects page -----
+(function () {
+  var button = document.getElementById("projectsMore");
+  if (!button) return;
+  makePager(Array.prototype.slice.call(document.querySelectorAll(".projects .project")), button);
+})();
+
+// ----- Gallery page -----
 (function () {
   var grid = document.getElementById("galleryGrid");
   if (!grid) return;
@@ -44,27 +69,33 @@ document.getElementById("year").textContent = new Date().getFullYear();
     if (img.complete && img.naturalWidth === 0) markMissing();
   });
 
-  // Filters
+  // Filters + Load more
+  var filter = "all";
+  var pager = makePager(tiles, document.getElementById("galleryMore"), function (t) {
+    return filter === "all" || t.dataset.type === filter;
+  });
+
   var filters = document.querySelectorAll(".filter");
   filters.forEach(function (btn) {
     btn.addEventListener("click", function () {
       filters.forEach(function (b) { b.classList.toggle("active", b === btn); });
-      var f = btn.dataset.filter;
-      tiles.forEach(function (t) {
-        t.classList.toggle("hidden", f !== "all" && t.dataset.type !== f);
-      });
+      filter = btn.dataset.filter;
+      pager.reset();
     });
   });
 
-  // Lightbox (cycles through the tiles currently visible)
+  // Lightbox (cycles through the pieces currently shown)
   var lb = document.getElementById("lightbox");
   var lbImg = document.getElementById("lbImg");
   var lbCaption = document.getElementById("lbCaption");
+  var lbCount = document.getElementById("lbCount");
   var current = null;
 
   function visibleTiles() {
     return tiles.filter(function (t) {
-      return !t.classList.contains("hidden") && !t.classList.contains("missing");
+      return !t.classList.contains("hidden") &&
+             !t.classList.contains("missing") &&
+             !t.classList.contains("has-page");
     });
   }
 
@@ -74,6 +105,8 @@ document.getElementById("year").textContent = new Date().getFullYear();
     lbImg.src = img.src;
     lbImg.alt = img.alt;
     lbCaption.textContent = img.alt;
+    var list = visibleTiles();
+    lbCount.textContent = list.length > 1 ? (list.indexOf(tile) + 1) + " / " + list.length : "";
     lb.classList.add("open");
     lb.setAttribute("aria-hidden", "false");
   }
@@ -90,7 +123,9 @@ document.getElementById("year").textContent = new Date().getFullYear();
     open(list[(pos + dir + list.length) % list.length]);
   }
 
+  // Pieces with their own page are links; everything else opens the lightbox
   tiles.forEach(function (tile) {
+    if (tile.classList.contains("has-page")) return;
     tile.addEventListener("click", function () {
       if (!tile.classList.contains("missing")) open(tile);
     });
