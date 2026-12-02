@@ -8,8 +8,9 @@
       --badge-bg: #f4f4f3;
       --icon-filter: none;
       /* Hover shadows and fades: dark in light mode */
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
       --shade: rgba(0, 0, 0, 0.3);
+      --arrow-shade: rgba(0, 0, 0, 0.14);
       --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     }
 
@@ -23,8 +24,9 @@
       --badge-bg: #222226;
       --icon-filter: invert(1);
       /* ...and light in dark mode */
-      --shadow: 0 6px 20px rgba(255, 255, 255, 0.1);
+      --shadow: 0 8px 24px rgba(255, 255, 255, 0.14);
       --shade: rgba(255, 255, 255, 0.25);
+      --arrow-shade: rgba(255, 255, 255, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -364,7 +366,7 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: radial-gradient(circle at top right, var(--shade), transparent 70%);
+      background: radial-gradient(circle at top right, var(--arrow-shade), transparent 60%);
       opacity: 0;
       transition: opacity 0.35s var(--ease);
     }
