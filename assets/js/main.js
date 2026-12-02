@@ -122,21 +122,41 @@ function makePager(items, button, matches) {
     });
   }
 
+  // Show the image at its true pixel size (1 image pixel = 1 screen pixel),
+  // only shrinking it if it's too big to fit the window. Never enlarged.
+  function sizeLightboxImage() {
+    if (!lbImg.naturalWidth) return;
+    var dpr = window.devicePixelRatio || 1;
+    var w = lbImg.naturalWidth / dpr;
+    var h = lbImg.naturalHeight / dpr;
+    var fit = Math.min(1, (window.innerWidth * 0.92) / w, (window.innerHeight * 0.86) / h);
+    lbImg.style.width = Math.round(w * fit) + "px";
+    lbImg.style.height = Math.round(h * fit) + "px";
+  }
+  lbImg.addEventListener("load", sizeLightboxImage);
+  window.addEventListener("resize", function () {
+    if (lb.classList.contains("open")) sizeLightboxImage();
+  });
+
   function open(tile) {
     var img = tile.querySelector("img");
     current = tile;
+    lbImg.style.width = lbImg.style.height = "";
     lbImg.src = img.src;
+    if (lbImg.complete) sizeLightboxImage();
     lbImg.alt = img.alt;
     lbCaption.textContent = img.alt;
     var list = visibleTiles();
     lbCount.textContent = list.length > 1 ? (list.indexOf(tile) + 1) + " / " + list.length : "";
     lb.classList.add("open");
     lb.setAttribute("aria-hidden", "false");
+    document.body.classList.add("lightbox-open");
   }
 
   function close() {
     lb.classList.remove("open");
     lb.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("lightbox-open");
   }
 
   function step(dir) {

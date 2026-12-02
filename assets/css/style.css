@@ -430,7 +430,7 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(10, 10, 12, 0.97);
+      background: rgba(10, 10, 12, 0.82);   /* see-through so the site shows faintly behind */
       display: flex;
       align-items: center;
       justify-content: center;
@@ -438,6 +438,7 @@
       z-index: 50;
     }
     .lightbox.open { visibility: visible; }
+    body.lightbox-open .theme-toggle { visibility: hidden; }   /* keeps it from showing behind the ✕ */
     .lightbox figure {
       max-width: 92vw;
       max-height: 94vh;
