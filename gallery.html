@@ -1,0 +1,31 @@
+---
+layout: default
+title: Gallery
+permalink: /gallery/
+---
+<div class="filters">
+  <button class="filter active" data-filter="all">All</button>
+  <button class="filter" data-filter="art">Artwork</button>
+  <button class="filter" data-filter="photo">Photography</button>
+</div>
+
+<div class="gallery-grid" id="galleryGrid">
+  {% for item in site.data.gallery %}
+  {% assign file = item.src | split: "/" | last %}
+  <button class="tile" data-type="{{ item.type }}" data-placeholder="{{ file }}">
+    <img src="{{ item.src | relative_url }}" alt="{{ item.title }}" loading="lazy" />
+    <span class="label">{{ item.title }}</span>
+  </button>
+  {% endfor %}
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+  <figure>
+    <img id="lbImg" alt="" />
+    <figcaption id="lbCaption"></figcaption>
+  </figure>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+</div>

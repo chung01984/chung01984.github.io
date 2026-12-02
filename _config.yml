@@ -1,0 +1,45 @@
+# Site settings
+title: Eujin C.
+tagline: Electrical Engineer
+description: Electrical engineer focused on embedded systems and firmware development.
+url: "https://ejkc03.github.io"
+baseurl: ""
+
+# Sidebar
+profile_image: /assets/profile.png
+skills: [C, C++, ARM Assembly, STM32, ESP32, FreeRTOS, Zephyr, UART, I²C, SPI, Python, Rust, Git]
+
+socials:
+  - name: GitHub
+    url: https://github.com/ejkc03
+    icon: /assets/github.svg
+  - name: LinkedIn
+    url: "#"          # TODO: your LinkedIn URL
+    icon: /assets/linkedin.svg
+  - name: Instagram
+    url: "#"          # TODO: your Instagram URL
+    icon: /assets/instagram.svg
+  - name: YouTube
+    url: "#"          # TODO: your YouTube URL
+    icon: /assets/youtube.svg
+
+# Projects: one Markdown file per project in _projects/
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+
+markdown: kramdown
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor

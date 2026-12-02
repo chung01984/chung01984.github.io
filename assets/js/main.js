@@ -1,0 +1,109 @@
+// ----- Theme toggle -----
+document.getElementById("themeToggle").addEventListener("click", function () {
+  var root = document.documentElement;
+  var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  try { localStorage.setItem("theme", next); } catch (e) {}
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// ----- Round favicon from the profile picture (falls back to the square image) -----
+(function () {
+  var link = document.getElementById("favicon");
+  if (!link) return;
+  var img = new Image();
+  img.onload = function () {
+    try {
+      var size = 64, c = document.createElement("canvas");
+      c.width = c.height = size;
+      var ctx = c.getContext("2d");
+      var s = Math.min(img.width, img.height);
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
+      link.href = c.toDataURL("image/png");
+    } catch (e) {}
+  };
+  img.src = link.getAttribute("href");
+})();
+
+// ----- Gallery (only runs on the Gallery page) -----
+(function () {
+  var grid = document.getElementById("galleryGrid");
+  if (!grid) return;
+
+  var tiles = Array.prototype.slice.call(grid.querySelectorAll(".tile"));
+
+  // Mark tiles whose image file is missing
+  tiles.forEach(function (tile) {
+    var img = tile.querySelector("img");
+    var markMissing = function () { tile.classList.add("missing"); };
+    img.addEventListener("error", markMissing);
+    if (img.complete && img.naturalWidth === 0) markMissing();
+  });
+
+  // Filters
+  var filters = document.querySelectorAll(".filter");
+  filters.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      filters.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      var f = btn.dataset.filter;
+      tiles.forEach(function (t) {
+        t.classList.toggle("hidden", f !== "all" && t.dataset.type !== f);
+      });
+    });
+  });
+
+  // Lightbox (cycles through the tiles currently visible)
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbCaption = document.getElementById("lbCaption");
+  var current = null;
+
+  function visibleTiles() {
+    return tiles.filter(function (t) {
+      return !t.classList.contains("hidden") && !t.classList.contains("missing");
+    });
+  }
+
+  function open(tile) {
+    var img = tile.querySelector("img");
+    current = tile;
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbCaption.textContent = img.alt;
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+  }
+
+  function close() {
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+  }
+
+  function step(dir) {
+    var list = visibleTiles();
+    if (!list.length) return;
+    var pos = list.indexOf(current);
+    open(list[(pos + dir + list.length) % list.length]);
+  }
+
+  tiles.forEach(function (tile) {
+    tile.addEventListener("click", function () {
+      if (!tile.classList.contains("missing")) open(tile);
+    });
+  });
+
+  document.getElementById("lbClose").addEventListener("click", close);
+  document.getElementById("lbPrev").addEventListener("click", function (e) { e.stopPropagation(); step(-1); });
+  document.getElementById("lbNext").addEventListener("click", function (e) { e.stopPropagation(); step(1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
+  });
+})();

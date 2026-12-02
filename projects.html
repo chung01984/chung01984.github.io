@@ -1,0 +1,23 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+---
+{% assign projects = site.projects | sort: "date" | reverse %}
+<div class="projects">
+  {% for p in projects %}
+  <a class="project" href="{{ p.url | relative_url }}">
+    <div class="project-head">
+      <h3>{{ p.title }}</h3>
+      <span class="arrow">↗</span>
+    </div>
+    <p>{{ p.summary }}</p>
+    {% if p.tags %}
+    <div class="tags">
+      {% for tag in p.tags %}<span class="badge">{{ tag }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </a>
+  {% endfor %}
+</div>

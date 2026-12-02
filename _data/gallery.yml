@@ -1,0 +1,27 @@
+# Gallery entries — newest first.
+# Put the image in assets/gallery/ and add an entry here.
+# type: art  or  photo
+
+- src: /assets/gallery/art-1.jpg
+  title: Artwork One
+  type: art
+
+- src: /assets/gallery/photo-1.jpg
+  title: Photo One
+  type: photo
+
+- src: /assets/gallery/art-2.jpg
+  title: Artwork Two
+  type: art
+
+- src: /assets/gallery/photo-2.jpg
+  title: Photo Two
+  type: photo
+
+- src: /assets/gallery/art-3.jpg
+  title: Artwork Three
+  type: art
+
+- src: /assets/gallery/photo-3.jpg
+  title: Photo Three
+  type: photo

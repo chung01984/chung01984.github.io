@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<article class="project-page">
+  <a class="back" href="{{ '/projects/' | relative_url }}">← All projects</a>
+  <h2>{{ page.title }}</h2>
+  {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+
+  {% if page.tags %}
+  <div class="tags">
+    {% for tag in page.tags %}<span class="badge">{{ tag }}</span>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if page.repo %}
+  <p class="repo"><a href="{{ page.repo }}" target="_blank" rel="noopener">View source ↗</a></p>
+  {% endif %}
+
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>
