@@ -298,10 +298,142 @@
     }
 
     footer {
-      margin-top: 4rem;
+      grid-column: 1 / -1;
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
       font-size: 0.82rem;
       color: var(--muted);
     }
+
+    /* ---------- Gallery ---------- */
+    .filters {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .filter {
+      font: inherit;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .filter:hover { color: var(--text); border-color: var(--muted); }
+    .filter.active {
+      color: var(--bg);
+      background: var(--text);
+      border-color: var(--text);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .tile {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--badge-bg);
+      cursor: zoom-in;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+    }
+    .tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s var(--ease), opacity 0.3s var(--ease);
+    }
+    .tile:hover img { transform: scale(1.04); }
+
+    .tile .label {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 1.5rem 0.75rem 0.6rem;
+      font-size: 0.8rem;
+      text-align: left;
+      color: #fff;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+    .tile:hover .label { opacity: 1; transform: translateY(0); }
+
+    /* Shown when an image file is missing */
+    .tile.missing { cursor: default; }
+    .tile.missing img { display: none; }
+    .tile.missing::before {
+      content: attr(data-placeholder);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .tile.hidden { display: none; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 12, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease);
+      z-index: 50;
+    }
+    .lightbox.open { opacity: 1; pointer-events: auto; }
+    .lightbox figure {
+      max-width: 88vw;
+      max-height: 86vh;
+      text-align: center;
+    }
+    .lightbox img {
+      max-width: 88vw;
+      max-height: 80vh;
+      border-radius: 6px;
+      transform: scale(0.97);
+      transition: transform 0.3s var(--ease);
+    }
+    .lightbox.open img { transform: scale(1); }
+    .lightbox figcaption {
+      margin-top: 0.75rem;
+      color: #ccc;
+      font-size: 0.9rem;
+    }
+    .lb-close, .lb-nav {
+      position: absolute;
+      background: none;
+      border: none;
+      color: #ddd;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.2s var(--ease);
+    }
+    .lb-close:hover, .lb-nav:hover { opacity: 1; }
+    .lb-close { top: 1.25rem; right: 1.5rem; font-size: 1.4rem; }
+    .lb-nav { top: 50%; transform: translateY(-50%); font-size: 2.75rem; padding: 1rem; }
+    .lb-prev { left: 0.5rem; }
+    .lb-next { right: 0.5rem; }
 
     /* ---------- Responsive ---------- */
     @media (max-width: 800px) {
@@ -378,6 +510,7 @@
       <div class="tabs" role="tablist">
         <button class="tab active" role="tab" data-tab="about" aria-selected="true">About</button>
         <button class="tab" role="tab" data-tab="projects" aria-selected="false">Projects</button>
+        <button class="tab" role="tab" data-tab="gallery" aria-selected="false">Gallery</button>
       </div>
 
       <!-- About -->
@@ -452,8 +585,29 @@
         </div>
       </section>
 
-      <footer>© <span id="year"></span> Eujin C.</footer>
+      <!-- Gallery -->
+      <section class="panel" id="gallery" role="tabpanel">
+        <div class="filters">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="art">Artwork</button>
+          <button class="filter" data-filter="photo">Photography</button>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </section>
     </main>
+
+    <footer>© <span id="year"></span> Eujin C.</footer>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+    <figure>
+      <img id="lbImg" alt="" />
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
   </div>
 
   <script>
@@ -478,7 +632,88 @@
     });
 
     const initial = location.hash.replace("#", "");
-    if (["about", "projects"].includes(initial)) showTab(initial);
+    if (["about", "projects", "gallery"].includes(initial)) showTab(initial);
+
+    // ----- Gallery -----
+    // To add a piece: drop the image in assets/gallery/ and add a line here.
+    // type: "art" or "photo"
+    const galleryItems = [
+      { src: "assets/gallery/art-1.jpg",   title: "Artwork One",   type: "art" },
+      { src: "assets/gallery/photo-1.jpg", title: "Photo One",     type: "photo" },
+      { src: "assets/gallery/art-2.jpg",   title: "Artwork Two",   type: "art" },
+      { src: "assets/gallery/photo-2.jpg", title: "Photo Two",     type: "photo" },
+      { src: "assets/gallery/art-3.jpg",   title: "Artwork Three", type: "art" },
+      { src: "assets/gallery/photo-3.jpg", title: "Photo Three",   type: "photo" },
+    ];
+
+    const grid = document.getElementById("galleryGrid");
+
+    galleryItems.forEach((item, i) => {
+      const tile = document.createElement("button");
+      tile.className = "tile";
+      tile.dataset.type = item.type;
+      tile.dataset.index = i;
+      tile.dataset.placeholder = item.src.split("/").pop();
+      tile.innerHTML = `<img src="${item.src}" alt="${item.title}" loading="lazy" /><span class="label">${item.title}</span>`;
+      tile.querySelector("img").addEventListener("error", () => tile.classList.add("missing"));
+      tile.addEventListener("click", () => {
+        if (!tile.classList.contains("missing")) openLightbox(i);
+      });
+      grid.appendChild(tile);
+    });
+
+    // Filters
+    document.querySelectorAll(".filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(b => b.classList.toggle("active", b === btn));
+        const f = btn.dataset.filter;
+        grid.querySelectorAll(".tile").forEach(t => {
+          t.classList.toggle("hidden", f !== "all" && t.dataset.type !== f);
+        });
+      });
+    });
+
+    // Lightbox (cycles through the tiles currently visible)
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCaption = document.getElementById("lbCaption");
+    let current = 0;
+
+    function visibleIndexes() {
+      return [...grid.querySelectorAll(".tile:not(.hidden):not(.missing)")].map(t => +t.dataset.index);
+    }
+
+    function openLightbox(i) {
+      current = i;
+      lbImg.src = galleryItems[i].src;
+      lbImg.alt = galleryItems[i].title;
+      lbCaption.textContent = galleryItems[i].title;
+      lb.classList.add("open");
+      lb.setAttribute("aria-hidden", "false");
+    }
+
+    function closeLightbox() {
+      lb.classList.remove("open");
+      lb.setAttribute("aria-hidden", "true");
+    }
+
+    function step(dir) {
+      const list = visibleIndexes();
+      if (!list.length) return;
+      const pos = list.indexOf(current);
+      openLightbox(list[(pos + dir + list.length) % list.length]);
+    }
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", e => { e.stopPropagation(); step(-1); });
+    document.getElementById("lbNext").addEventListener("click", e => { e.stopPropagation(); step(1); });
+    lb.addEventListener("click", e => { if (e.target === lb) closeLightbox(); });
+    document.addEventListener("keydown", e => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+    });
 
     // ----- Theme toggle -----
     document.getElementById("themeToggle").addEventListener("click", () => {
