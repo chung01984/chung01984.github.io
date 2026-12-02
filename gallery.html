@@ -18,11 +18,13 @@ permalink: /gallery/
   <a class="tile has-page" href="{{ item.page | relative_url }}" data-type="{{ item.type }}" data-placeholder="{{ file }}" aria-label="{{ item.title }}">
     <img src="{{ item.src | relative_url }}" alt="{{ item.title }}" loading="lazy" />
     <span class="tile-arrow" aria-hidden="true">↗</span>
+    <span class="label">{{ item.title }}</span>
   </a>
   {% else %}
   <!-- No page: clicking opens the lightbox -->
   <button class="tile" data-type="{{ item.type }}" data-placeholder="{{ file }}" aria-label="View {{ item.title }}">
     <img src="{{ item.src | relative_url }}" alt="{{ item.title }}" loading="lazy" />
+    <span class="label">{{ item.title }}</span>
   </button>
   {% endif %}
   {% endfor %}
