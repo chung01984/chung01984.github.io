@@ -5,6 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eujin C. — Electrical Engineer</title>
   <meta name="description" content="Eujin C. — Electrical engineer focused on embedded systems and firmware development." />
+  <link rel="icon" type="image/png" href="assets/profile.png" id="favicon" />
+  <script>
+    // Crop profile.png into a circle for the favicon (falls back to the square image if this fails)
+    (function () {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var size = 64, c = document.createElement("canvas");
+          c.width = c.height = size;
+          var ctx = c.getContext("2d");
+          var s = Math.min(img.width, img.height);
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
+          document.getElementById("favicon").href = c.toDataURL("image/png");
+        } catch (e) {}
+      };
+      img.src = "assets/profile.png";
+    })();
+  </script>
+  <link rel="apple-touch-icon" href="assets/profile.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
