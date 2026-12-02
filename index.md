@@ -1,6 +1,7 @@
 ---
 layout: default
 title: About
+tab: about
 ---
 
 <div class="about" markdown="1">

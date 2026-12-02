@@ -8,10 +8,8 @@
       --badge-bg: #f4f4f3;
       --icon-filter: none;
       /* Hover shadows and fades: dark in light mode */
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
       --shade: rgba(0, 0, 0, 0.3);
-      --arrow-shade: rgba(0, 0, 0, 0.14);
-      --label-text: #ffffff;
       --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     }
 
@@ -25,10 +23,8 @@
       --badge-bg: #222226;
       --icon-filter: invert(1);
       /* ...and light in dark mode */
-      --shadow: 0 8px 24px rgba(255, 255, 255, 0.14);
+      --shadow: 0 6px 20px rgba(255, 255, 255, 0.1);
       --shade: rgba(255, 255, 255, 0.25);
-      --arrow-shade: rgba(255, 255, 255, 0.14);
-      --label-text: #1c1c1e;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -344,22 +340,6 @@
     }
     .tile:hover::after { opacity: 1; }
 
-    /* Title over the bottom fade, shown on hover */
-    .tile .label {
-      position: absolute;
-      left: 0.75rem;
-      bottom: 0.6rem;
-      z-index: 1;
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--label-text);
-      opacity: 0;
-      transform: translateY(4px);
-      transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
-      pointer-events: none;
-    }
-    .tile:hover .label { opacity: 1; transform: none; }
-
     /* Corner arrow for pieces that have their own page.
        The arrow is always shown; a soft fade appears behind it on hover. */
     .tile-arrow {
@@ -384,7 +364,7 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: radial-gradient(circle at top right, var(--arrow-shade), transparent 60%);
+      background: radial-gradient(circle at top right, var(--shade), transparent 70%);
       opacity: 0;
       transition: opacity 0.35s var(--ease);
     }

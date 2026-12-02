@@ -8,19 +8,6 @@ document.getElementById("themeToggle").addEventListener("click", function () {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// ----- Fade images in once they've loaded -----
-// Adds "loaded" to the image and "is-loaded" to its tile/frame (stops the placeholder shimmer)
-function whenLoaded(img) {
-  var frame = img.closest(".tile, .hero-wrap");
-  function done() {
-    img.classList.add("loaded");
-    if (frame) frame.classList.add("is-loaded");
-  }
-  if (img.complete && img.naturalWidth > 0) done();
-  else img.addEventListener("load", done, { once: true });
-}
-document.querySelectorAll(".tile img, .hero, .avatar, .prose img").forEach(whenLoaded);
-
 // ----- Round favicon from the profile picture (falls back to the square image) -----
 (function () {
   var link = document.getElementById("favicon");
@@ -48,26 +35,16 @@ function makePager(items, button, matches) {
   var shown = step;
   matches = matches || function () { return true; };
 
-  // animate: fade in items that become visible (not on first page load)
-  function update(animate) {
+  function update() {
     var matched = items.filter(matches);
-    items.forEach(function (el) { el.classList.add("hidden"); el.classList.remove("reveal"); });
-    var n = 0;
-    matched.forEach(function (el, i) {
-      var show = i < shown;
-      el.classList.toggle("hidden", !show);
-      if (show && animate) {
-        void el.offsetWidth;                                 // restart the animation
-        el.style.animationDelay = Math.min(n++ * 30, 300) + "ms"; // slight stagger
-        el.classList.add("reveal");
-      }
-    });
+    items.forEach(function (el) { el.classList.add("hidden"); });
+    matched.forEach(function (el, i) { el.classList.toggle("hidden", i >= shown); });
     button.hidden = matched.length <= shown;
   }
 
-  button.addEventListener("click", function () { shown += step; update(true); });
-  update(false);
-  return { reset: function () { shown = step; update(true); } };
+  button.addEventListener("click", function () { shown += step; update(); });
+  update();
+  return { reset: function () { shown = step; update(); } };
 }
 
 // ----- Projects page -----
@@ -125,10 +102,7 @@ function makePager(items, button, matches) {
   function open(tile) {
     var img = tile.querySelector("img");
     current = tile;
-    lbImg.classList.remove("loaded");
-    lbImg.onload = function () { lbImg.classList.add("loaded"); };
     lbImg.src = img.src;
-    if (lbImg.complete && lbImg.naturalWidth > 0) lbImg.classList.add("loaded");
     lbImg.alt = img.alt;
     lbCaption.textContent = img.alt;
     var list = visibleTiles();

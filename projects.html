@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Projects
+tab: projects
 permalink: /projects/
 ---
 {% assign projects = site.projects | sort: "date" | reverse %}
@@ -21,3 +22,6 @@ permalink: /projects/
   </a>
   {% endfor %}
 </div>
+
+<!-- Shows 20 projects at a time. Change data-step to adjust. -->
+<button class="load-more" id="projectsMore" data-step="20" hidden>Load more</button>

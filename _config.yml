@@ -39,11 +39,13 @@ defaults:
       type: projects
     values:
       layout: project
+      tab: projects
   - scope:
       path: ""
       type: artwork
     values:
       layout: artwork
+      tab: gallery
 
 markdown: kramdown
 
