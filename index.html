@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eujin C. — Electrical Engineer</title>
+  <meta name="description" content="Eujin C. — Electrical engineer focused on embedded systems and firmware development." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script>
+    // Apply saved/system theme before paint to avoid a flash
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (!theme) {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #1c1c1e;
+      --muted: #6b6b70;
+      --border: #e7e5e4;
+      --accent: #2563eb;
+      --badge-bg: #f4f4f3;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      --icon-filter: none;
+      --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #121214;
+      --surface: #1a1a1d;
+      --text: #ececee;
+      --muted: #9a9aa2;
+      --border: #2a2a2e;
+      --accent: #7aa2ff;
+      --badge-bg: #222226;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --icon-filter: invert(1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s var(--ease), color 0.3s var(--ease);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ---------- Theme toggle ---------- */
+    .theme-toggle {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.25rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+      z-index: 10;
+    }
+    .theme-toggle:hover {
+      transform: rotate(15deg);
+      border-color: var(--muted);
+      box-shadow: var(--shadow);
+    }
+    .theme-toggle svg { width: 18px; height: 18px; }
+    .theme-toggle .sun { display: none; }
+    [data-theme="dark"] .theme-toggle .sun { display: block; }
+    [data-theme="dark"] .theme-toggle .moon { display: none; }
+
+    /* ---------- Layout ---------- */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 5rem 2rem 4rem;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 4rem;
+    }
+
+    /* ---------- Sidebar ---------- */
+    .sidebar {
+      position: sticky;
+      top: 5rem;
+      align-self: start;
+    }
+
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    .avatar:hover {
+      transform: scale(1.03);
+      box-shadow: var(--shadow);
+    }
+
+    .name {
+      margin-top: 1.25rem;
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .title {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-top: 0.15rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1.5rem;
+    }
+
+    .badge {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.74rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+      cursor: default;
+    }
+    .badge:hover {
+      color: var(--text);
+      border-color: var(--muted);
+      transform: translateY(-1px);
+    }
+
+    .socials {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 1.75rem;
+    }
+
+    .socials a {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+    .socials a:hover {
+      transform: translateY(-2px);
+      border-color: var(--muted);
+      box-shadow: var(--shadow);
+    }
+    .socials img {
+      width: 18px;
+      height: 18px;
+      filter: var(--icon-filter);
+      opacity: 0.7;
+      transition: opacity 0.25s var(--ease);
+    }
+    .socials a:hover img { opacity: 1; }
+
+    /* ---------- Tabs ---------- */
+    .tabs {
+      display: flex;
+      gap: 1.75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.25rem;
+    }
+
+    .tab {
+      position: relative;
+      background: none;
+      border: none;
+      font: inherit;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 0 0 0.85rem;
+      cursor: pointer;
+      transition: color 0.2s var(--ease);
+    }
+    .tab::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 100%;
+      background: var(--text);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s var(--ease);
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active { color: var(--text); }
+    .tab.active::after { transform: scaleX(1); }
+
+    .panel { display: none; }
+    .panel.active {
+      display: block;
+      animation: fadeIn 0.4s var(--ease);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- About ---------- */
+    .about p {
+      font-size: 1.05rem;
+      color: var(--text);
+      max-width: 60ch;
+    }
+    .about p + p { margin-top: 1rem; }
+    .about .muted { color: var(--muted); }
+
+    /* ---------- Projects ---------- */
+    .projects {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .project {
+      display: block;
+      padding: 1.35rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+    .project:hover {
+      transform: translateY(-2px);
+      border-color: var(--muted);
+      box-shadow: var(--shadow);
+    }
+
+    .project-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .project h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .project .arrow {
+      color: var(--muted);
+      transition: transform 0.25s var(--ease), color 0.25s var(--ease);
+    }
+    .project:hover .arrow {
+      transform: translate(3px, -3px);
+      color: var(--accent);
+    }
+
+    .project p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-top: 0.4rem;
+    }
+
+    .project .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.9rem;
+    }
+
+    footer {
+      margin-top: 4rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 800px) {
+      .container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        padding-top: 4.5rem;
+      }
+      .sidebar { position: static; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+  </button>
+
+  <div class="container">
+
+    <!-- ===== Left side ===== -->
+    <aside class="sidebar">
+      <img class="avatar" src="assets/profile.jpg" alt="Profile picture of Eujin C." />
+      <h1 class="name">Eujin C.</h1>
+      <p class="title">Electrical Engineer</p>
+
+      <div class="badges">
+        <span class="badge">C</span>
+        <span class="badge">C++</span>
+        <span class="badge">ARM Assembly</span>
+        <span class="badge">STM32</span>
+        <span class="badge">ESP32</span>
+        <span class="badge">FreeRTOS</span>
+        <span class="badge">Zephyr</span>
+        <span class="badge">UART</span>
+        <span class="badge">I²C</span>
+        <span class="badge">SPI</span>
+        <span class="badge">Python</span>
+        <span class="badge">Rust</span>
+        <span class="badge">Git</span>
+      </div>
+
+      <nav class="socials" aria-label="Social links">
+        <a href="https://github.com/ejkc03" target="_blank" rel="noopener" aria-label="GitHub">
+          <img src="assets/github.svg" alt="" />
+        </a>
+        <a href="#" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <img src="assets/linkedin.svg" alt="" />
+        </a>
+        <a href="#" target="_blank" rel="noopener" aria-label="Instagram">
+          <img src="assets/instagram.svg" alt="" />
+        </a>
+        <a href="#" target="_blank" rel="noopener" aria-label="YouTube">
+          <img src="assets/youtube.svg" alt="" />
+        </a>
+      </nav>
+    </aside>
+
+    <!-- ===== Right side ===== -->
+    <main>
+      <div class="tabs" role="tablist">
+        <button class="tab active" role="tab" data-tab="about" aria-selected="true">About</button>
+        <button class="tab" role="tab" data-tab="projects" aria-selected="false">Projects</button>
+      </div>
+
+      <!-- About -->
+      <section class="panel about active" id="about" role="tabpanel">
+        <p>I am an electrical engineer working to further develop my skills in embedded systems and firmware development.</p>
+      </section>
+
+      <!-- Projects -->
+      <section class="panel" id="projects" role="tabpanel">
+        <div class="projects">
+
+          <a class="project" href="#">
+            <div class="project-head">
+              <h3>Project One</h3>
+              <span class="arrow">↗</span>
+            </div>
+            <p>Short description of the project — what it does, the problem it solves, and what you learned building it.</p>
+            <div class="tags">
+              <span class="badge">STM32</span>
+              <span class="badge">C</span>
+            </div>
+          </a>
+
+          <a class="project" href="#">
+            <div class="project-head">
+              <h3>Project Two</h3>
+              <span class="arrow">↗</span>
+            </div>
+            <p>Short description of the project — what it does, the problem it solves, and what you learned building it.</p>
+            <div class="tags">
+              <span class="badge">FreeRTOS</span>
+              <span class="badge">UART</span>
+            </div>
+          </a>
+
+          <a class="project" href="#">
+            <div class="project-head">
+              <h3>Project Three</h3>
+              <span class="arrow">↗</span>
+            </div>
+            <p>Short description of the project — what it does, the problem it solves, and what you learned building it.</p>
+            <div class="tags">
+              <span class="badge">ESP32</span>
+              <span class="badge">I²C</span>
+            </div>
+          </a>
+
+          <a class="project" href="#">
+            <div class="project-head">
+              <h3>Project Four</h3>
+              <span class="arrow">↗</span>
+            </div>
+            <p>Short description of the project — what it does, the problem it solves, and what you learned building it.</p>
+            <div class="tags">
+              <span class="badge">Zephyr</span>
+              <span class="badge">SPI</span>
+            </div>
+          </a>
+
+          <a class="project" href="#">
+            <div class="project-head">
+              <h3>Project Five</h3>
+              <span class="arrow">↗</span>
+            </div>
+            <p>Short description of the project — what it does, the problem it solves, and what you learned building it.</p>
+            <div class="tags">
+              <span class="badge">Rust</span>
+              <span class="badge">Python</span>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <footer>© <span id="year"></span> Eujin C.</footer>
+    </main>
+  </div>
+
+  <script>
+    // ----- Tabs (also supports #about / #projects in the URL) -----
+    const tabs = document.querySelectorAll(".tab");
+    const panels = document.querySelectorAll(".panel");
+
+    function showTab(name) {
+      tabs.forEach(t => {
+        const on = t.dataset.tab === name;
+        t.classList.toggle("active", on);
+        t.setAttribute("aria-selected", on);
+      });
+      panels.forEach(p => p.classList.toggle("active", p.id === name));
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        showTab(tab.dataset.tab);
+        history.replaceState(null, "", "#" + tab.dataset.tab);
+      });
+    });
+
+    const initial = location.hash.replace("#", "");
+    if (["about", "projects"].includes(initial)) showTab(initial);
+
+    // ----- Theme toggle -----
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const root = document.documentElement;
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
