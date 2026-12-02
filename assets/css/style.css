@@ -9,6 +9,7 @@
       --icon-filter: none;
       /* Hover shadows and fades: dark in light mode */
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      --arrow-blue: #1f6fff;   /* electric blue for arrows on hover */
       --skeleton: #efeeec;
       --skeleton-hi: #f8f7f6;
       --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -25,6 +26,7 @@
       --icon-filter: invert(1);
       /* ...and light in dark mode */
       --shadow: 0 8px 24px rgba(255, 255, 255, 0.14);
+      --arrow-blue: #3d8bff;   /* a touch brighter on dark backgrounds */
       --skeleton: #1d1d20;
       --skeleton-hi: #29292d;
     }
@@ -250,7 +252,7 @@
     }
     .project:hover .arrow {
       transform: translate(3px, -3px);
-      color: var(--accent);
+      color: var(--arrow-blue);
     }
 
     .project p {
@@ -378,7 +380,7 @@
     .tile.has-page { cursor: pointer; }
     .tile.has-page:hover .tile-arrow {
       transform: translate(3px, -3px);
-      color: #8fb0ff;
+      color: #3d8bff;   /* electric blue, bright enough for the dark fade */
     }
 
     /* Shown when an image file is missing */
