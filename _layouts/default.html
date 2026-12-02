@@ -16,6 +16,7 @@
 
   <script>
     // Apply saved/system theme before paint to avoid a flash
+    document.documentElement.classList.add("js");
     (function () {
       var theme = null;
       try { theme = localStorage.getItem("theme"); } catch (e) {}
@@ -66,9 +67,11 @@
     <main>
       {% assign url = page.url %}
       <nav class="tabs">
-        <a class="tab {% if url == '/' %}active{% endif %}" href="{{ '/' | relative_url }}">About</a>
-        <a class="tab {% if url contains '/projects' %}active{% endif %}" href="{{ '/projects/' | relative_url }}">Projects</a>
-        <a class="tab {% if url contains '/gallery' %}active{% endif %}" href="{{ '/gallery/' | relative_url }}">Gallery</a>
+        {% assign on_projects = false %}{% if url contains '/projects' %}{% assign on_projects = true %}{% endif %}
+        {% assign on_gallery = false %}{% if url contains '/gallery' %}{% assign on_gallery = true %}{% endif %}
+        <a class="tab {% if url == '/' %}active{% endif %}" href="{{ '/' | relative_url }}">About{% if url == '/' %}<span class="tab-indicator"></span>{% endif %}</a>
+        <a class="tab {% if on_projects %}active{% endif %}" href="{{ '/projects/' | relative_url }}">Projects{% if on_projects %}<span class="tab-indicator"></span>{% endif %}</a>
+        <a class="tab {% if on_gallery %}active{% endif %}" href="{{ '/gallery/' | relative_url }}">Gallery{% if on_gallery %}<span class="tab-indicator"></span>{% endif %}</a>
       </nav>
 
       <div class="panel">

@@ -1,6 +1,8 @@
 ---
 title: Artwork One
 image: /assets/gallery/art-1.jpg
+width: 1200      # optional: image size in pixels
+height: 800
 medium: Digital painting
 year: 2026
 tags: [Procreate, Illustration]

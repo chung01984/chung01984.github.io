@@ -7,6 +7,9 @@
       --accent: #2563eb;
       --badge-bg: #f4f4f3;
       --icon-filter: none;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      --skeleton: #efeeec;
+      --skeleton-hi: #f8f7f6;
       --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     }
 
@@ -19,6 +22,9 @@
       --accent: #7aa2ff;
       --badge-bg: #222226;
       --icon-filter: invert(1);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      --skeleton: #1d1d20;
+      --skeleton-hi: #29292d;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -85,10 +91,11 @@
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid var(--border);
-      transition: transform 0.35s var(--ease);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), opacity 0.5s var(--ease);
     }
     .avatar:hover {
       transform: scale(1.03);
+      box-shadow: var(--shadow);
     }
 
     .name {
@@ -178,21 +185,19 @@
       cursor: pointer;
       transition: color 0.2s var(--ease);
     }
-    .tab::after {
-      content: "";
+    /* Underline under the active tab. view-transition-name lets the browser
+       slide it from the old tab to the new one when changing pages. */
+    .tab-indicator {
       position: absolute;
       left: 0;
       bottom: -1px;
       height: 2px;
       width: 100%;
       background: var(--text);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.3s var(--ease);
+      view-transition-name: tab-indicator;
     }
     .tab:hover { color: var(--text); }
     .tab.active { color: var(--text); }
-    .tab.active::after { transform: scaleX(1); }
 
 
     /* ---------- About ---------- */
@@ -307,35 +312,54 @@
       overflow: hidden;
       border: 1px solid var(--border);
       border-radius: 0;
-      background: var(--badge-bg);
+      background: var(--skeleton);
       cursor: zoom-in;
       padding: 0;
       font: inherit;
       color: inherit;
-      transition: border-color 0.25s var(--ease);
+      transition: border-color 0.25s var(--ease), box-shadow 0.3s var(--ease);
     }
-    .tile:hover { border-color: var(--muted); }
+    .tile:hover {
+      border-color: var(--muted);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
     .tile img {
       width: 100%;
       height: auto;
       display: block;
-      transition: transform 0.5s var(--ease);
+      transition: transform 0.5s var(--ease), opacity 0.5s var(--ease);
     }
     .tile:hover img { transform: scale(1.03); }
 
-    /* Corner arrow for pieces that have their own page */
+    /* Very light shade from the bottom on hover */
+    .tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.16), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.35s var(--ease);
+      pointer-events: none;
+    }
+    .tile:hover::after { opacity: 1; }
+
+    /* Corner arrow for pieces that have their own page: blue arrow on a soft white glow */
     .tile-arrow {
       position: absolute;
-      top: 0.5rem;
-      right: 0.5rem;
-      width: 28px;
-      height: 28px;
-      display: grid;
-      place-items: center;
-      font-size: 0.9rem;
-      color: var(--accent);
-      background: var(--surface);
-      border: 1px solid var(--border);
+      top: 0;
+      right: 0;
+      width: 72px;
+      height: 72px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 0.55rem 0.7rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #2563eb;
+      background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.55) 30%, transparent 70%);
+      z-index: 1;
+      pointer-events: none;
       transition: transform 0.25s var(--ease);
     }
     .tile.has-page { cursor: pointer; }
@@ -383,9 +407,15 @@
       align-items: center;
       justify-content: center;
       visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.25s var(--ease), visibility 0s linear 0.25s;
       z-index: 50;
     }
-    .lightbox.open { visibility: visible; }
+    .lightbox.open {
+      visibility: visible;
+      opacity: 1;
+      transition: opacity 0.25s var(--ease), visibility 0s;
+    }
     .lightbox figure {
       max-width: 92vw;
       max-height: 94vh;
@@ -397,6 +427,7 @@
       display: block;
       margin: 0 auto;
       border-radius: 0;
+      transition: opacity 0.3s var(--ease);
     }
     .lightbox figcaption {
       margin-top: 0.75rem;
@@ -489,12 +520,16 @@
 .artwork-page .back:hover { color: var(--text); transform: translateX(-2px); }
 .artwork-page h2 { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.02em; }
 .artwork-page .meta { color: var(--muted); font-size: 0.92rem; margin-top: 0.3rem; }
+.artwork-page .hero-wrap {
+  margin-top: 1.5rem;
+  border: 1px solid var(--border);
+  background: var(--skeleton);
+}
 .artwork-page .hero {
   display: block;
   width: 100%;
   height: auto;
-  margin-top: 1.5rem;
-  border: 1px solid var(--border);
+  transition: opacity 0.5s var(--ease);
 }
 .artwork-page .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
 .artwork-page .prose img { border-radius: 0; }
@@ -502,3 +537,54 @@
 /* Hide the focus ring after mouse clicks; keep it for keyboard users */
 button:focus:not(:focus-visible),
 a:focus:not(:focus-visible) { outline: none; }
+
+/* ---------- Page-to-page transition ---------- */
+/* Supported browsers slide the tab underline between pages.
+   Everything else swaps instantly (no fade). Other browsers just switch pages. */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; }
+::view-transition-group(tab-indicator) {
+  animation-duration: 0.3s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ---------- Loading placeholders and fade-ins ---------- */
+@keyframes shimmer {
+  from { background-position: 150% 0; }
+  to   { background-position: -50% 0; }
+}
+@keyframes contentIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Page content fades in (the sidebar stays put) */
+.panel { animation: contentIn 0.45s var(--ease) backwards; }
+
+/* Items shown by a filter or "Load more" */
+.reveal { animation: contentIn 0.4s var(--ease) backwards; }
+
+/* Shimmering placeholder while an image loads */
+.tile:not(.is-loaded):not(.missing),
+.hero-wrap:not(.is-loaded) {
+  background: linear-gradient(100deg, var(--skeleton) 40%, var(--skeleton-hi) 50%, var(--skeleton) 60%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+/* Give images without width/height a placeholder shape until they load */
+.tile:not(.is-loaded) img:not([height]) { aspect-ratio: 4 / 3; }
+
+/* Images fade in once loaded (only when JavaScript is running, so they never stay hidden) */
+.js .tile img,
+.js .hero,
+.js .avatar,
+.js .prose img,
+.js #lbImg { opacity: 0; }
+.js img.loaded { opacity: 1; }
+.reveal.tile:not(.is-loaded):not(.missing) {
+  animation: contentIn 0.4s var(--ease) backwards, shimmer 1.4s linear infinite;
+}
