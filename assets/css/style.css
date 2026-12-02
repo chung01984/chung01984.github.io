@@ -498,3 +498,7 @@
 }
 .artwork-page .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
 .artwork-page .prose img { border-radius: 0; }
+
+/* Hide the focus ring after mouse clicks; keep it for keyboard users */
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) { outline: none; }
