@@ -1,0 +1,516 @@
+@import "tailwindcss";
+@source "../mdx-components.tsx";
+/* @import "./twoslash.css"; */
+
+@layer utilities {
+  .font-thin {
+    font-variation-settings:
+      "wght" 100,
+      var(--sans-variation);
+  }
+  .font-extralight {
+    font-variation-settings:
+      "wght" 200,
+      var(--sans-variation);
+  }
+  .font-light {
+    font-variation-settings:
+      "wght" 300,
+      var(--sans-variation);
+  }
+  .font-normal {
+    font-variation-settings:
+      "wght" 440,
+      var(--sans-variation);
+  }
+  .font-medium {
+    font-variation-settings:
+      "wght" 500,
+      var(--sans-variation);
+  }
+  .font-semibold {
+    font-variation-settings:
+      "wght" 600,
+      var(--sans-variation);
+  }
+  .font-bold {
+    font-variation-settings:
+      "wght" 640,
+      var(--sans-variation);
+  }
+  .font-extrabold {
+    font-variation-settings:
+      "wght" 700,
+      var(--sans-variation);
+  }
+  .font-black {
+    font-variation-settings:
+      "wght" 800,
+      var(--sans-variation);
+  }
+}
+
+@theme {
+  --color-rurikon-50: #ebedef;
+  --color-rurikon-100: #d8dbdf;
+  --color-rurikon-200: #b3b9c1;
+  --color-rurikon-300: #8c95a1;
+  --color-rurikon-400: #697381;
+  --color-rurikon-500: #4a515b;
+  --color-rurikon-600: #3b4149;
+  --color-rurikon-700: #2b3035;
+  --color-rurikon-800: #1e2125;
+  --color-rurikon-900: #0e0f11;
+  --color-rurikon-950: #07080a;
+
+  --color-rurikon-border: #d8dbdfb3;
+
+  --font-sans:
+    var(--sans), -apple-system, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-serif: var(--serif), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono:
+    var(--mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+  --font-zh:
+    var(--zh), var(--sans), -apple-system, ui-sans-serif, system-ui, "PingFang SC",
+    "Hiragino Sans GB", "Source Han Sans CN", sans-serif;
+
+  --breakpoint-text: 1220px;
+  --breakpoint-mobile: 420px;
+}
+
+:root {
+  --background: #fcfcfc;
+}
+
+:root {
+  --sans-variation: "opsz" 32;
+  --font-features: "cpsp" 1, "cv01", "cv03", "cv04", "calt", "ss03", "liga", "ordn";
+}
+
+body {
+  font-synthesis: none;
+  font-family:
+    var(--sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+    Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  font-feature-settings: var(--font-features);
+  font-variation-settings:
+    "wght" 440,
+    var(--sans-variation);
+  font-variant: common-ligatures contextual;
+  text-decoration-skip-ink: auto;
+  text-spacing-trim: space-first;
+  font-optical-sizing: auto;
+  letter-spacing: 0.0085em;
+  word-spacing: -0.04em;
+  background-color: var(--background);
+  text-rendering: geometricPrecision;
+  text-autospace: normal;
+
+  /* Debugger */
+  /* background: linear-gradient(to bottom, #ccc, var(--background) 1px);
+  background-size: 100% 1.75rem; */
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+i,
+em,
+blockquote,
+nav,
+.sidenote {
+  font-family: var(--serif), Baskerville, Georgia, Cambria, "Times New Roman", Times, serif;
+  /* PP Kyoto has real upright and italic styles. The open-source fallback
+     only has an italic, declared as its normal style, so it looks the same
+     either way (see app/layout.tsx). */
+  font-style: italic;
+  font-optical-sizing: auto;
+  font-variation-settings:
+    "wght" 480,
+    var(--sans-variation);
+  font-weight: 400;
+  font-variant-ligatures: contextual;
+  letter-spacing: -0.006em;
+}
+
+/* Quotes use the upright serif; italics inside them, the sidebar and inline
+   <i>/<em> stay italic, and so do guestbook signatures. */
+blockquote {
+  font-style: normal;
+}
+.font-serif {
+  font-style: italic;
+}
+
+del {
+  text-decoration-thickness: 1px;
+}
+
+/* The Chinese serif is static, so headings and bold text need a real weight
+   to use its bold (the weight utilities only set variation settings). */
+.font-zh :is(h1, h2, h3, strong) {
+  font-weight: 700;
+}
+
+/* Link underlines come from Kyoto's metrics (0.036em), which look thin under
+   the denser Chinese strokes; a touch thicker matches them better. */
+.font-zh a {
+  text-decoration-thickness: 0.045em;
+}
+
+/* Paragraphs are ragged-right everywhere except Chinese posts on wider
+   screens; on phones, justified CJK lines get uneven gaps between characters. */
+@media (width >= 40rem) {
+  .font-zh p {
+    text-align: justify;
+  }
+}
+
+/* In Chinese posts, italics and sidenotes use the same stack as the text
+   (Kyoto for Latin, the Chinese serif for everything else) instead of the
+   site serif, which has no Chinese and would fall back to a system font. */
+.font-zh :is(blockquote, i, em, .sidenote) {
+  font-family: var(--font-zh);
+}
+
+/* Quotes hang an opening quotation mark in the gutter, so their text stays
+   aligned with the body. Consecutive quotes read as one: only the first gets
+   a mark. A blockquote that isn't a quotation opts out: see `.transcript`.
+   The mark is inline text in a fixed-width box pulled into the gutter, so it
+   sits on the first line's baseline in every engine. (Absolute positioning
+   relies on the static position of generated content, which WebKit places
+   lower.) Safari's `hanging-punctuation` (set on `main`) would hang the mark
+   a second time, so it's off inside quotes. */
+blockquote {
+  hanging-punctuation: none;
+}
+/* `:where` keeps the "first of a run" check from outweighing the opt-out. */
+.quote:where(:not(.quote + .quote)) > blockquote > :first-child::before {
+  content: "\201C";
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+  padding-right: 0.08em;
+  box-sizing: border-box;
+  text-align: right;
+  color: var(--color-rurikon-300);
+}
+.transcript .quote > blockquote > :first-child::before {
+  content: none;
+}
+/* Chinese quotes are set off by a two-character indent instead, as is usual
+   in Chinese typesetting, since a single serif can't set them apart. */
+.font-zh .quote > blockquote {
+  padding-left: 2em;
+  > :first-child::before {
+    content: none;
+  }
+}
+
+/* A chat transcript, written as a blockquote with one `**time** message` per
+   line inside `<div className='transcript'>`. Times are quiet, tabular and
+   right-aligned, so the colons and the messages line up. */
+.transcript strong {
+  display: inline-block;
+  width: 2.75em;
+  margin-right: 0.75em;
+  text-align: right;
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: inherit;
+  font-variation-settings:
+    "wght" 440,
+    var(--sans-variation);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color: var(--color-rurikon-300);
+}
+
+/* Consecutive quotes join into one block. */
+.quote + .quote > blockquote {
+  display: flow-root;
+}
+
+/* Trim quotes to cap height and baseline so they sit tightly, and give
+   the trimmed space back as padding on the wrapper so the text stays on the
+   1.75rem grid. The serif's ascent and descent come from `--serif-ascent`
+   and `--serif-descent` (PP Kyoto's, set in app/layout.tsx), defaulting to
+   Lora Italic's 1.006em and 0.274em. Both have a cap height of 0.7em
+   (constants, since `cap` here would measure the wrapper's sans font):
+     top:    top half-leading + ascent - cap height
+     bottom: 1lh - cap height - top
+   The total is exact, so content after a quote stays on the grid. The split
+   follows Chrome, which rounds ascent and descent to device pixels and gives
+   the odd pixel of leading to the bottom; rounding to 0.5px matches 2x and 3x
+   screens.
+   The wrapper's padding stops margins collapsing through it, so it takes over
+   the first child's `mt-7`. CJK glyphs rise above the cap height, so Chinese
+   posts stay untrimmed. */
+@supports (text-box: trim-both cap alphabetic) {
+  .quote:not(:lang(zh)) {
+    --ascent: round(var(--serif-ascent, 1.006em), 0.5px);
+    --descent: round(var(--serif-descent, 0.274em), 0.5px);
+    --trim-top: calc(
+      round(down, (1lh - var(--ascent) - var(--descent)) / 2, 0.5px) + var(--ascent) - 0.7em
+    );
+    margin-top: 1.75rem;
+    padding-block: var(--trim-top) calc(1lh - 0.7em - var(--trim-top));
+
+    > blockquote {
+      text-box: trim-both cap alphabetic;
+    }
+    > blockquote > :first-child {
+      margin-top: 0;
+    }
+
+    /* Consecutive quotes don't trim the edges they share. */
+    &:has(+ .quote) {
+      padding-bottom: 0;
+      > blockquote {
+        text-box-trim: trim-start;
+      }
+    }
+    & + .quote {
+      margin-top: 0;
+      padding-top: 0;
+      > blockquote {
+        padding-top: 1.75rem;
+        text-box-trim: trim-end;
+      }
+    }
+    & + .quote:has(+ .quote) > blockquote {
+      text-box-trim: none;
+    }
+  }
+}
+
+main {
+  hanging-punctuation: first allow-end last;
+  hyphens: auto;
+  hyphenate-limit-chars: 10 6 6;
+}
+
+pre {
+  background-color: #f7f7f7;
+  /* contain: paint; */
+  /* margin: 1.75rem 0; */
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rurikon-100) transparent;
+  /* border-radius: 0.75rem; */
+  /* background-color: var(--color-rurikon-50); */
+  padding: 0.875rem 1.25rem;
+  -webkit-font-smoothing: auto;
+}
+
+pre code {
+  display: inline-block;
+  padding: 0;
+  line-height: 1.45rem;
+  min-width: 100%;
+  width: max-content;
+  white-space: pre;
+  word-break: normal;
+}
+
+code {
+  font-family:
+    var(--mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+  word-spacing: -0.15em;
+
+  /* background: var(--color-rurikon-50); */
+  padding: 0.15em 0.2em;
+  /* margin: 0 1px; */
+  /* border-radius: 2px; */
+  /* -webkit-box-decoration-break: clone;
+  box-decoration-break: clone; */
+
+  /* Names stay ink and punctuation stays light; color marks the parts of
+     speech: coral keywords, blue calls, green strings, violet parameters.
+     Each meets 4.5:1 on the code background. */
+  --shiki-token-comment: var(--color-rurikon-400);
+  --shiki-token-punctuation: var(--color-rurikon-300);
+  --shiki-token-keyword: oklch(0.575 0.2 28);
+  --shiki-token-function: oklch(0.5 0.22 262);
+  --shiki-token-string: oklch(0.525 0.15 160);
+  --shiki-token-string-expression: oklch(0.525 0.15 160);
+  /* Also covers variable and tag names, so it stays ink. */
+  --shiki-token-constant: var(--color-rurikon-700);
+  --shiki-token-link: oklch(0.525 0.15 160);
+  --shiki-token-parameter: oklch(0.55 0.19 305);
+  --shiki-foreground: var(--color-rurikon-700);
+}
+
+pre {
+  --shiki-foreground: var(--color-rurikon-600);
+  --shiki-background: transparent;
+}
+pre code {
+  --shiki-foreground: var(--color-rurikon-600);
+}
+
+code {
+  /* Shiki transformers */
+  /* A neutral wash, so colored tokens read cleanly on highlighted lines. */
+  .line.highlighted {
+    background-color: oklch(0.55 0.01 260 / 0.06);
+    margin: 0 -1.25rem;
+    padding: 0 1.25rem;
+    width: calc(100% + 2.5rem);
+    display: inline-block;
+  }
+  /* A highlighted word can span several adjacent tokens. Only pad the outer
+     edges of each run, so the translucent backgrounds never overlap. */
+  .highlighted-word {
+    background-color: lab(97 -16.78 110.24 / 0.23);
+    padding: 2px 0;
+    margin: -2px 0;
+  }
+  .highlighted-word:not(.highlighted-word + .highlighted-word) {
+    padding-left: 2px;
+    margin-left: -2px;
+  }
+  .highlighted-word:not(:has(+ .highlighted-word)) {
+    padding-right: 2px;
+    margin-right: -2px;
+  }
+}
+
+code span {
+  transition: color 0.2s;
+}
+
+input,
+textarea {
+  corner-shape: squircle;
+}
+
+article {
+  figure {
+    margin-top: 1.75rem;
+    line-height: 0;
+  }
+  .sidenote-content {
+    img,
+    video,
+    pre {
+      margin: 0;
+    }
+  }
+  .no-padding {
+    --frame-padding: 0;
+  }
+  .framed > img,
+  .framed > figure > span:first-child {
+    padding: var(--frame-padding, 0.875rem);
+    background: var(--frame-background, #fff);
+    border: 1px solid var(--color-rurikon-border);
+  }
+  iframe {
+    width: 100%;
+    border: 1px solid var(--color-rurikon-border);
+    background-color: #fff;
+  }
+  details {
+    margin-top: 1.75rem;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--color-rurikon-border);
+    border-bottom: 1px solid var(--color-rurikon-border);
+  }
+  details summary {
+    font-variation-settings:
+      "wght" 600,
+      var(--sans-variation);
+  }
+  details:open summary {
+    margin-bottom: 0.25rem;
+  }
+  details summary::marker {
+    content: "";
+  }
+  details p:first-of-type {
+    margin-top: 0;
+  }
+}
+
+.content-fade-out {
+  background: linear-gradient(
+    180deg,
+    hsla(0, 0%, 100%, 1) 0%,
+    hsla(0, 0%, 100%, 0.63) 14%,
+    hsla(0, 0%, 100%, 0.36) 29%,
+    hsla(0, 0%, 100%, 0.19) 43%,
+    hsla(0, 0%, 100%, 0.08) 57%,
+    hsla(0, 0%, 100%, 0.02) 71%,
+    hsla(0, 0%, 100%, 0) 86%,
+    hsla(0, 0%, 100%, 0) 100%
+  );
+}
+
+*::selection {
+  background: #95a5ac40;
+  color: #485a74;
+}
+
+.dot-leaders {
+  text-align: end;
+  height: 1em;
+  overflow: hidden;
+  word-wrap: break-word;
+  letter-spacing: 6px;
+}
+
+.dot-leaders::after {
+  content: "······································································";
+}
+
+@supports (view-transition-name: none) {
+  @media not (prefers-reduced-motion: reduce) {
+    ::view-transition-old(crossfade) {
+      animation: hide 0.4s cubic-bezier(0.6, 0, 0.8, 1) forwards;
+    }
+
+    ::view-transition-new(crossfade) {
+      opacity: 0;
+      animation: appear 0.6s ease 0.2s forwards;
+    }
+  }
+}
+
+@keyframes hide {
+  0% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+@keyframes appear {
+  0% {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+div[data-codice-editor] {
+  --codice-font-family:
+    var(--mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  --sh-class: hsl(215deg 32% 26%);
+  --sh-sign: hsl(215deg 32% 37% / 65%);
+  --sh-keyword: oklch(0.25 0.09 256.57 / 0.65);
+  --sh-property: oklch(0.46 0.22 259.43);
+  code {
+    white-space: pre-wrap;
+    word-spacing: 0 !important;
+    font-feature-settings: var(--font-features);
+  }
+}
