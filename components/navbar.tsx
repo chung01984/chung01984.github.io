@@ -40,7 +40,7 @@ function Item(props: React.ComponentProps<typeof Link>) {
 export default function Navbar() {
   return (
     <nav className='mobile:mr-6 sm:mr-10 md:mr-14 w-full mobile:w-16'>
-      <ul className='lowercase text-right mobile:sticky top-6 sm:top-10 md:top-14 mb-6 mobile:mb-0 flex gap-2 justify-end mobile:block'>
+      <ul className='lowercase text-right mobile:sticky top-6 sm:top-12 md:top-24 mb-6 mobile:mb-0 flex gap-2 justify-end mobile:block'>
         <Item href='/'>About</Item>
         <Item href='/thoughts'>Thoughts</Item>
         <Item href='/projects'>Projects</Item>
