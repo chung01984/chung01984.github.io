@@ -16,7 +16,7 @@ export const components: Record<
 > = {
   h1: (props) => (
     <h1
-      className='font-semibold mb-7 text-rurikon-600 text-balance'
+      className='mb-7 text-rurikon-600 text-balance'
       {...props}
     />
   ),
@@ -94,7 +94,7 @@ export const components: Record<
     )
   },
   strong: (props) => <strong className='font-bold' {...props} />,
-  p: (props) => <p className='mt-7' {...props} />,
+  p: (props) => <p className='mt-7 first:mt-0' {...props} />,
   // The wrapper gives back the space that `text-box` trims off the quote, so
   // the text stays on the grid. See `.quote` in globals.css.
   blockquote: (props) => (
