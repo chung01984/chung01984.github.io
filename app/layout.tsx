@@ -24,7 +24,8 @@ import './globals.css'
 
 const sansCore = localFont({
   src: './_fonts/subset/inter-core.woff2',
-  preload: true,
+  // Body text is Times New Roman now, so Inter isn't needed up front.
+  preload: false,
   display: 'block',
   adjustFontFallback: false,
   declarations: [
@@ -215,14 +216,16 @@ export default function RootLayout({
       </head>
       <body
         className={cn(
+ HEAD
           'w-full p-6 sm:p-12 md:p-24',
-          'text-sm leading-6 sm:text-[15px] sm:leading-7 md:text-base md:leading-7',
+          'text-[11pt] leading-6',
+ 0991863 (New tabs, weblog, Times New Roman at 11pt)
           'text-rurikon-500',
           'antialiased',
         )}
       >
         <div className='fixed sm:hidden h-6 sm:h-10 md:h-14 w-full top-0 left-0 z-30 pointer-events-none content-fade-out' />
-        <div className='flex flex-col mobile:flex-row'>
+        <div className='flex flex-col mobile:flex-row mx-auto max-w-4xl'>
           <Navbar />
           <main className='relative flex-1 max-w-2xl [contain:inline-size]'>
             <div className='absolute w-full h-px opacity-50 bg-rurikon-border right-0 mobile:right-auto mobile:left-0 mobile:w-px mobile:h-full mobile:opacity-100 mix-blend-multiply' />

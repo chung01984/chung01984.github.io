@@ -49,7 +49,7 @@ export default async function Page(props: {
 }) {
   const params = await props.params
   const { default: MDXContent, metadata } = await import(
-    '../_articles/' + `${params.slug}.mdx`
+    '../_logs/' + `${params.slug}.mdx`
   )
 
   const fontFaces = metadata.chinese ? chineseFontFaces(params.slug) : null
@@ -69,12 +69,12 @@ export default async function Page(props: {
             '@type': 'BlogPosting',
             headline: metadata.title,
             description: metadata.description,
-            url: `${SITE}/thoughts/${params.slug}`,
+            url: `${SITE}/weblog/${params.slug}`,
             ...(metadata.date
               ? { datePublished: parseDate(metadata.date).toISOString() }
               : {}),
             inLanguage: metadata.chinese ? 'zh-Hans' : 'en',
-            image: `${SITE}/thoughts/${params.slug}/opengraph-image`,
+            image: `${SITE}/weblog/${params.slug}/opengraph-image`,
             author: { '@type': 'Person', ...AUTHOR },
           }),
         }}
@@ -93,18 +93,18 @@ export async function generateMetadata(props: {
   }>
 }) {
   const params = await props.params
-  const metadata = (await import('../_articles/' + `${params.slug}.mdx`))
+  const metadata = (await import('../_logs/' + `${params.slug}.mdx`))
     .metadata
 
   return {
     title: metadata.title,
     description: metadata.description,
-    alternates: alternates(`/thoughts/${params.slug}`),
+    alternates: alternates(`/weblog/${params.slug}`),
     openGraph: {
       type: 'article',
       title: metadata.title,
       description: metadata.description,
-      url: `/thoughts/${params.slug}`,
+      url: `/weblog/${params.slug}`,
       ...(metadata.date
         ? { publishedTime: parseDate(metadata.date).toISOString() }
         : {}),

@@ -2,7 +2,7 @@
 //
 // The card is set in PP Kyoto when the licensed fonts were downloaded at
 // build time (see scripts/fetch-fonts.mjs): the description as a quotation, a
-// bold title, and a series line like "Eujin, Thoughts". Without them, as in
+// bold title, and a series line like "Eujin, Weblog". Without them, as in
 // forks, it falls back to the open-source card below.
 
 import { existsSync, readFileSync } from 'fs'

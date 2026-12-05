@@ -36,7 +36,7 @@ export type Article = {
   chinese: boolean
 }
 
-const ARTICLES = path.join(process.cwd(), 'app', 'thoughts', '_articles')
+const ARTICLES = path.join(process.cwd(), 'app', 'weblog', '_logs')
 
 // Article dates are written as YYYY.MM.DD.
 export function parseDate(date: string) {
@@ -49,7 +49,7 @@ export async function getArticles(): Promise<Article[]> {
   const articles: Article[] = []
   for (const file of await fs.readdir(ARTICLES)) {
     if (!file.endsWith('.mdx')) continue
-    const { metadata } = await import(`./thoughts/_articles/${file}`)
+    const { metadata } = await import(`./weblog/_logs/${file}`)
     if (metadata.draft) continue
     articles.push({
       slug: file.replace(/\.mdx$/, ''),
@@ -83,7 +83,7 @@ export async function getArticleMarkdown(slug: string) {
       : null,
     article.date ? `date: ${article.date.toISOString().slice(0, 10)}` : null,
     `author: ${AUTHOR.name}`,
-    `url: ${SITE}/thoughts/${slug}`,
+    `url: ${SITE}/weblog/${slug}`,
     '---',
   ]
     .filter(Boolean)

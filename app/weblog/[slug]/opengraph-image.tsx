@@ -23,14 +23,14 @@ export default async function OpenGraphImage(props: {
   params: Promise<{ slug: string }>
 }) {
   const params = await props.params
-  const { metadata } = await import(`../_articles/${params.slug}.mdx`)
+  const { metadata } = await import(`../_logs/${params.slug}.mdx`)
 
   return new ImageResponse(
     <OgCard
       title={metadata.title}
       description={metadata.description}
       author={AUTHOR.name}
-      collection='Thoughts'
+      collection='Weblog'
       arrow
       chinese={metadata.chinese}
     />,

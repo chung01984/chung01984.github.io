@@ -4,7 +4,7 @@ import path from 'path'
 // One entry per article, shared by the page and its Open Graph image.
 export async function getArticleParams() {
   const articles = await fs.readdir(
-    path.join(process.cwd(), 'app', 'thoughts', '_articles'),
+    path.join(process.cwd(), 'app', 'weblog', '_logs'),
   )
 
   return articles

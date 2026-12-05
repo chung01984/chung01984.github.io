@@ -11,10 +11,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: SITE, lastModified: latest },
-    { url: `${SITE}/thoughts`, lastModified: latest },
+    { url: `${SITE}/weblog`, lastModified: latest },
+    { url: `${SITE}/work` },
     { url: `${SITE}/projects` },
+    { url: `${SITE}/gallery` },
+    { url: `${SITE}/articles` },
+    { url: `${SITE}/quotes` },
+    { url: `${SITE}/other` },
     ...articles.map((article) => ({
-      url: `${SITE}/thoughts/${article.slug}`,
+      url: `${SITE}/weblog/${article.slug}`,
       lastModified: article.date,
     })),
   ]

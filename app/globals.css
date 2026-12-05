@@ -91,19 +91,11 @@
 
 body {
   font-synthesis: none;
-  font-family:
-    var(--sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
-    Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
-  font-feature-settings: var(--font-features);
-  font-variation-settings:
-    "wght" 440,
-    var(--sans-variation);
+  font-family: "Times New Roman", Times, serif;
   font-variant: common-ligatures contextual;
   text-decoration-skip-ink: auto;
   text-spacing-trim: space-first;
   font-optical-sizing: auto;
-  letter-spacing: 0.0085em;
-  word-spacing: -0.04em;
   background-color: var(--background);
   text-rendering: geometricPrecision;
   text-autospace: normal;
@@ -118,8 +110,13 @@ body {
 i,
 em,
 blockquote,
-nav,
 .sidenote {
+  font-family: "Times New Roman", Times, serif;
+  font-style: italic;
+}
+
+/* The tabs keep the site's own italic serif. */
+nav {
   font-family: var(--serif), Baskerville, Georgia, Cambria, "Times New Roman", Times, serif;
   /* PP Kyoto has real upright and italic styles. The open-source fallback
      only has an italic, declared as its normal style, so it looks the same
@@ -216,12 +213,9 @@ blockquote {
   width: 2.75em;
   margin-right: 0.75em;
   text-align: right;
-  font-family: var(--sans);
+  font-family: "Times New Roman", Times, serif;
   font-style: normal;
   font-weight: inherit;
-  font-variation-settings:
-    "wght" 440,
-    var(--sans-variation);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
   color: var(--color-rurikon-300);

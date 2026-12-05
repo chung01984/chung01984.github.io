@@ -8,7 +8,7 @@ export async function GET() {
   const list = articles
     .map(
       (a) =>
-        `- [${a.title}](${SITE}/thoughts/${a.slug}/)${
+        `- [${a.title}](${SITE}/weblog/${a.slug}/)${
           a.description ? `: ${a.description}` : ''
         }${a.date ? ` (${a.date.toISOString().slice(0, 10)})` : ''}`,
     )
@@ -18,7 +18,7 @@ export async function GET() {
 
 > Personal site of ${AUTHOR.name}: notes on backend engineering, embedded systems and projects in progress.
 
-## Thoughts
+## Weblog
 
 ${list}
 
@@ -26,7 +26,7 @@ ${list}
 
 - [About](${SITE}/)
 - [Projects](${SITE}/projects/)
-- [Thoughts](${SITE}/thoughts/): all articles, newest first
+- [Weblog](${SITE}/weblog/): all entries, newest first
 
 ## Optional
 

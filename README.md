@@ -20,7 +20,7 @@ pnpm preview    # serves out/ to check the static build
 
 ## Write
 
-- **Posts:** add `app/thoughts/_articles/<slug>.mdx` with a `metadata` export
+- **Posts:** add `app/weblog/_logs/<slug>.mdx` with a `metadata` export
   (`title`, `date` as `YYYY.MM.DD`, `description`, optional `draft: true`).
 - **Images:** put them in `assets/images/` and use `![alt](file.png)`.
   They're served as-is, so resize them first.

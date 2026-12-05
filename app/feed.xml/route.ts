@@ -1,6 +1,6 @@
 import { AUTHOR, getArticles, SITE, type Article } from '@/app/_site'
 
-// RSS feed of the thoughts, generated at build time.
+// RSS feed of the weblog, generated at build time.
 export const dynamic = 'force-static'
 
 function escape(text: string) {
@@ -20,8 +20,8 @@ export async function GET() {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${AUTHOR.name}</title>
-    <link>${SITE}/thoughts</link>
-    <description>Thoughts by ${AUTHOR.name}.</description>
+    <link>${SITE}/weblog</link>
+    <description>Weblog by ${AUTHOR.name}.</description>
     <language>en</language>
     <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml" />
     <lastBuildDate>${items[0]?.date.toUTCString() ?? new Date().toUTCString()}</lastBuildDate>
@@ -29,8 +29,8 @@ ${items
   .map(
     (item) => `    <item>
       <title>${escape(item.title)}</title>
-      <link>${SITE}/thoughts/${item.slug}</link>
-      <guid>${SITE}/thoughts/${item.slug}</guid>
+      <link>${SITE}/weblog/${item.slug}</link>
+      <guid>${SITE}/weblog/${item.slug}</guid>
       <pubDate>${item.date.toUTCString()}</pubDate>${
         item.description
           ? `\n      <description>${escape(item.description)}</description>`
