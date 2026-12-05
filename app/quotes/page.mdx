@@ -5,4 +5,41 @@ export const metadata = {
   alternates: alternates('/quotes'),
 }
 
-# Quotes
+export function Quote({ by, from, children }) {
+  return (
+    <div className='mt-8 first:mt-0 border-l border-rurikon-500 pl-4 mobile:-ml-6 mobile:pl-6 sm:-ml-8 sm:pl-8 md:-ml-12 md:pl-12 italic text-rurikon-500'>
+      <span className='block'>{children}</span>
+      <span className='block mt-2 not-italic text-[9pt] text-rurikon-300'>
+        — {by}{from ? <>, <cite className='not-italic'>{from}</cite></> : null}
+      </span>
+    </div>
+  )
+}
+
+<div>
+<Quote by='Anonymous'>Even sad songs are considered entertainment.</Quote>
+<Quote by='Anonymous'>Man was invented by water to carry itself uphill.</Quote>
+<Quote by='Anonymous'>Religion is man’s pursuit of God. Christianity is God’s pursuit of man.</Quote>
+<Quote by='Anonymous'>The difference between a crop and a weed; a weed has the will to survive.</Quote>
+<Quote by='Anonymous'>Fairy tales are more than true: not because they tell us that dragons exist, but because they tell us that dragons can be beaten.</Quote>
+<Quote by='Howard H. Allen'>Don’t worry about people stealing an idea. If it’s original, you will have to ram it down their throats.</Quote>
+<Quote by='Woody Allen'>Eighty percent of success is showing up.</Quote>
+<Quote by='G.K. Chesterton'>The madman is not the man who has lost his reason. The madman is the man who has lost everything except his reason.</Quote>
+<Quote by='G.K. Chesterton'>Merely having an open mind is nothing. The object of opening the mind, as of opening the mouth, is to shut it again on something solid.</Quote>
+<Quote by='G.K. Chesterton'>Meaninglessness does not come from being weary of pain. Meaninglessness comes from being weary of pleasure.</Quote>
+<Quote by='St. John Chrysostom'>The reason for the rich are the poor.</Quote>
+<Quote by='Confucius'>The man who chases two rabbits, catches neither.</Quote>
+<Quote by='Grizwald Grim'>Depression is like a spiritual toothache. All you can think about is how much it hurts.</Quote>
+<Quote by='Søren Kierkegaard'>He cannot become old, for he has never been young; he cannot become young, for he has already become old; in a way he cannot die, for he has never lived; in a way he cannot live, for he is already dead.</Quote>
+<Quote by='Søren Kierkegaard'>The tyrant dies and his rule is over; the martyr dies and his rule begins.</Quote>
+<Quote by='Edgar Allan Poe'>Tell me every terrible thing you ever did, and let me love you anyway.</Quote>
+<Quote by='Ezra Pound'>A slave is one who waits for someone to come and free him.</Quote>
+<Quote by='Lucius Annaeus Seneca'>You act like mortals in all that you fear, and like immortals in all that you desire.</Quote>
+<Quote by='Leo Tolstoy'>All great literature is one of two stories; a man goes on a journey or a stranger comes to town.</Quote>
+<Quote by='Mark Twain'>It ain’t what you don’t know that gets you into trouble. It’s what you know for sure that just ain’t so.</Quote>
+<Quote by='The Brain Cell'>Some people are so poor all they have is money.</Quote>
+<Quote by='William Makepeace Thackeray'>Whatever you are, be a good one.</Quote>
+<Quote by='Peter De Vries'>Nostalgia isn’t what it used to be.</Quote>
+<Quote by='Oscar Wilde'>There are only two tragedies in life; one is not getting what one wants, and the other is getting it.</Quote>
+<Quote by='Ludwig Wittgenstein'>Language disguises the thought; so that from the external form of the clothes one cannot infer the form of the thought they clothe, because the external form of the clothes is constructed with quite another object than to let the form of the body be recognized.</Quote>
+</div>
