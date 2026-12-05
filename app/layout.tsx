@@ -215,7 +215,7 @@ export default function RootLayout({
       </head>
       <body
         className={cn(
-          'w-full p-6 sm:p-10 md:p-14',
+          'w-full p-6 sm:p-12 md:p-24',
           'text-sm leading-6 sm:text-[15px] sm:leading-7 md:text-base md:leading-7',
           'text-rurikon-500',
           'antialiased',
