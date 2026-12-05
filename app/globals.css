@@ -51,19 +51,19 @@
 }
 
 @theme {
-  --color-rurikon-50: #ebedef;
-  --color-rurikon-100: #d8dbdf;
-  --color-rurikon-200: #b3b9c1;
-  --color-rurikon-300: #8c95a1;
-  --color-rurikon-400: #697381;
-  --color-rurikon-500: #4a515b;
-  --color-rurikon-600: #3b4149;
-  --color-rurikon-700: #2b3035;
-  --color-rurikon-800: #1e2125;
-  --color-rurikon-900: #0e0f11;
-  --color-rurikon-950: #07080a;
+  --color-rurikon-50: #f5f5f6;
+  --color-rurikon-100: #e8e8ea;
+  --color-rurikon-200: #8e8e93;
+  --color-rurikon-300: #8e8e93;
+  --color-rurikon-400: #8e8e93;
+  --color-rurikon-500: #525256;
+  --color-rurikon-600: #525256;
+  --color-rurikon-700: #525256;
+  --color-rurikon-800: #525256;
+  --color-rurikon-900: #525256;
+  --color-rurikon-950: #525256;
 
-  --color-rurikon-border: #d8dbdfb3;
+  --color-rurikon-border: #e8e8ea;
 
   --font-sans:
     var(--sans), -apple-system, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
@@ -81,7 +81,7 @@
 }
 
 :root {
-  --background: #fcfcfc;
+  --background: #ffffff;
 }
 
 :root {
@@ -286,7 +286,7 @@ main {
 }
 
 pre {
-  background-color: #f7f7f7;
+  background-color: var(--color-rurikon-50);
   /* contain: paint; */
   /* margin: 1.75rem 0; */
   overflow-x: auto;
@@ -326,14 +326,14 @@ code {
      Each meets 4.5:1 on the code background. */
   --shiki-token-comment: var(--color-rurikon-400);
   --shiki-token-punctuation: var(--color-rurikon-300);
-  --shiki-token-keyword: oklch(0.575 0.2 28);
-  --shiki-token-function: oklch(0.5 0.22 262);
-  --shiki-token-string: oklch(0.525 0.15 160);
-  --shiki-token-string-expression: oklch(0.525 0.15 160);
+  --shiki-token-keyword: #525256;
+  --shiki-token-function: #525256;
+  --shiki-token-string: #8e8e93;
+  --shiki-token-string-expression: #8e8e93;
   /* Also covers variable and tag names, so it stays ink. */
   --shiki-token-constant: var(--color-rurikon-700);
-  --shiki-token-link: oklch(0.525 0.15 160);
-  --shiki-token-parameter: oklch(0.55 0.19 305);
+  --shiki-token-link: #8e8e93;
+  --shiki-token-parameter: #525256;
   --shiki-foreground: var(--color-rurikon-700);
 }
 
@@ -349,7 +349,7 @@ code {
   /* Shiki transformers */
   /* A neutral wash, so colored tokens read cleanly on highlighted lines. */
   .line.highlighted {
-    background-color: oklch(0.55 0.01 260 / 0.06);
+    background-color: #e8e8ea80;
     margin: 0 -1.25rem;
     padding: 0 1.25rem;
     width: calc(100% + 2.5rem);
@@ -444,8 +444,8 @@ article {
 }
 
 *::selection {
-  background: #95a5ac40;
-  color: #485a74;
+  background: #e8e8ea;
+  color: #525256;
 }
 
 .dot-leaders {

@@ -100,10 +100,10 @@ export function OgCard(props: OgCardProps) {
   return hasKyoto ? <KyotoCard {...props} /> : <FallbackCard {...props} />
 }
 
-const INK = '#1e2125'
-const QUOTE = '#697381'
-const MARK = '#c3c8ce'
-const QUIET = '#8c95a1'
+const INK = '#525256'
+const QUOTE = '#8e8e93'
+const MARK = '#e8e8ea'
+const QUIET = '#8e8e93'
 const QUOTE_SIZE = 34
 
 // Larger titles for shorter text; lines are balanced either way.
@@ -132,7 +132,7 @@ function KyotoCard({
         display: 'flex',
         flexDirection: 'column',
         padding: '76px 104px 112px',
-        background: '#fcfcfc',
+        background: '#ffffff',
         fontFamily: 'Kyoto',
       }}
     >
@@ -192,7 +192,7 @@ function KyotoCard({
             marginTop: 36,
             fontSize: 30,
             lineHeight: 1,
-            color: '#4a515b',
+            color: '#525256',
           }}
         >
           {author ? (
@@ -225,7 +225,7 @@ function FallbackCard({ title, description, arrow, chinese }: OgCardProps) {
         flexDirection: 'column',
         justifyContent: 'flex-start',
         padding: '60px 80px 112px',
-        background: '#f5f7fa',
+        background: '#ffffff',
         fontFamily: 'Inter',
       }}
     >
@@ -234,7 +234,7 @@ function FallbackCard({ title, description, arrow, chinese }: OgCardProps) {
           fontSize: 82,
           fontWeight: 500,
           fontStyle: 'italic',
-          color: '#0e0f11',
+          color: '#525256',
           lineHeight: 1.3,
           maxWidth: 1000,
           textWrap: 'pretty',
@@ -249,7 +249,7 @@ function FallbackCard({ title, description, arrow, chinese }: OgCardProps) {
         <div
           style={{
             fontSize: 42,
-            color: '#4a515b',
+            color: '#525256',
             marginTop: 36,
             maxWidth: 900,
             lineHeight: 1.5,
