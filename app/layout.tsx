@@ -216,10 +216,8 @@ export default function RootLayout({
       </head>
       <body
         className={cn(
- HEAD
           'w-full p-6 sm:p-12 md:p-24',
           'text-[11pt] leading-6',
- 0991863 (New tabs, weblog, Times New Roman at 11pt)
           'text-rurikon-500',
           'antialiased',
         )}
