@@ -117,7 +117,7 @@ blockquote,
 
 /* The tabs keep the site's own italic serif. */
 nav {
-  font-family: var(--serif), Baskerville, Georgia, Cambria, "Times New Roman", Times, serif;
+  font-family: "Times New Roman", Times, serif;
   /* PP Kyoto has real upright and italic styles. The open-source fallback
      only has an italic, declared as its normal style, so it looks the same
      either way (see app/layout.tsx). */
