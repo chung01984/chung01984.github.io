@@ -1,0 +1,23 @@
+export const metadata = {
+  title: 'Hello, World',
+  date: '2026.12.05',
+  description: 'The first post on this site, and how posts work.',
+}
+
+# Hello, World
+
+This is a sample post. Every `.mdx` file in `app/thoughts/_articles` becomes a page at `/thoughts/<file-name>`. Give it a `metadata` block with a title and a `YYYY.MM.DD` date, and it shows up in the list, the RSS feed and the sitemap.
+
+Code blocks are highlighted at build time, so no highlighter is shipped to the browser:
+
+```ts
+function greet(name: string) {
+  return `Hello, ${name}!`
+}
+```
+
+Set `draft: true` in the metadata to keep a post out of the site while you work on it.
+
+Images go in `assets/images` and are referenced by file name. Add a title to show it as a side caption:
+
+![A placeholder image](hello-world.png 'Placeholder')
