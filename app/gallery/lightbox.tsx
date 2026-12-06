@@ -16,7 +16,11 @@ export type GalleryPhoto = {
 export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
   const [open, setOpen] = useState<number | null>(null)
 
-  const close = useCallback(() => setOpen(null), [])
+  const close = useCallback(() => {
+    setOpen(null)
+    // Drop focus from the clicked photo so no focus ring is left after closing.
+    ;(document.activeElement as HTMLElement | null)?.blur()
+  }, [])
   const step = useCallback(
     (by: number) =>
       setOpen((i) =>
@@ -67,7 +71,7 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
               key={photo.full}
               type='button'
               onClick={() => setOpen(i)}
-              className='gallery-item group relative block cursor-pointer overflow-hidden bg-rurikon-50'
+              className='gallery-item group relative block cursor-pointer overflow-hidden outline-none bg-rurikon-50'
               style={
                 { '--ratio': photo.width / photo.height } as React.CSSProperties
               }
