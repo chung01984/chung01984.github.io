@@ -444,8 +444,8 @@ article {
 }
 
 *::selection {
-  background: #e8e8ea;
-  color: #000000;
+  background: var(--selection);
+  color: var(--color-rurikon-900);
 }
 
 .dot-leaders {
@@ -612,4 +612,12 @@ html.theme-fading *::after {
 html[data-theme="sepia"] {
   --overlay: #000000;
   --overlay-text: color-mix(in srgb, var(--background) 80%, transparent);
+}
+
+/* Highlight when text is selected with the mouse. */
+:root {
+  --selection: #e0e0e4;
+}
+html[data-theme="sepia"] {
+  --selection: #e6d3a3;
 }
