@@ -562,3 +562,12 @@ main:has(.gallery) {
     opacity: 0;
   }
 }
+.gallery-spotlight-closing {
+  animation: gallery-fade-out 0.15s ease-in forwards;
+  pointer-events: none;
+}
+@keyframes gallery-fade-out {
+  to {
+    opacity: 0;
+  }
+}

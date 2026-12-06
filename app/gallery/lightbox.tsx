@@ -16,8 +16,15 @@ export type GalleryPhoto = {
 export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
   const [open, setOpen] = useState<number | null>(null)
 
+  const [closing, setClosing] = useState(false)
+
+  // Closing plays the opening fade in reverse, then removes the spotlight.
   const close = useCallback(() => {
-    setOpen(null)
+    setClosing(true)
+    setTimeout(() => {
+      setOpen(null)
+      setClosing(false)
+    }, 150)
     // Drop focus from the clicked photo so no focus ring is left after closing.
     ;(document.activeElement as HTMLElement | null)?.blur()
   }, [])
@@ -98,7 +105,7 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
           aria-modal='true'
           aria-label={current.file}
           onClick={close}
-          className='gallery-spotlight fixed inset-0 z-50 flex flex-col items-center justify-center bg-white/50 backdrop-blur-xs p-6 sm:p-12'
+          className={`gallery-spotlight ${closing ? 'gallery-spotlight-closing' : ''} fixed inset-0 z-50 flex flex-col items-center justify-center bg-white/50 backdrop-blur-xs p-6 sm:p-12`}
         >
           <img
             key={current.full}
