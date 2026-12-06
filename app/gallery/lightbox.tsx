@@ -94,7 +94,7 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
           aria-modal='true'
           aria-label={current.file}
           onClick={close}
-          className='gallery-spotlight fixed inset-0 z-50 flex flex-col items-center justify-center bg-white/90 backdrop-blur-sm p-6 sm:p-12'
+          className='gallery-spotlight fixed inset-0 z-50 flex flex-col items-center justify-center bg-white/25 p-6 sm:p-12'
         >
           <img
             key={current.full}
