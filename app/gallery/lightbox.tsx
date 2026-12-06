@@ -94,7 +94,7 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
           aria-modal='true'
           aria-label={current.file}
           onClick={close}
-          className='gallery-spotlight fixed inset-0 z-50 flex flex-col items-center justify-center bg-white/25 p-6 sm:p-12'
+          className='gallery-spotlight fixed inset-0 z-50 flex flex-col items-center justify-center bg-white/50 backdrop-blur-xs p-6 sm:p-12'
         >
           <img
             key={current.full}
@@ -103,7 +103,7 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
             width={current.width}
             height={current.height}
             onClick={(e) => e.stopPropagation()}
-            className='block h-auto max-h-[calc(100vh-7rem)] w-auto max-w-full cursor-default'
+            className='block h-auto max-h-[75vh] w-auto max-w-[75vw] cursor-default'
           />
           <p
             onClick={(e) => e.stopPropagation()}
