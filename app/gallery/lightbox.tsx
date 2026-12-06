@@ -1,0 +1,118 @@
+'use client'
+
+import { useCallback, useEffect, useState } from 'react'
+
+export type GalleryPhoto = {
+  file: string
+  width: number
+  height: number
+  thumb: string
+  full: string
+}
+
+// The gallery grid plus "spotlight" mode: clicking a photo shows it centered
+// over a dimmed page, at its true proportions. ← and → step through the
+// photos, Esc or a click anywhere outside the photo closes it.
+export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
+  const [open, setOpen] = useState<number | null>(null)
+
+  const close = useCallback(() => setOpen(null), [])
+  const step = useCallback(
+    (by: number) =>
+      setOpen((i) =>
+        i === null ? i : (i + by + photos.length) % photos.length,
+      ),
+    [photos.length],
+  )
+
+  useEffect(() => {
+    if (open === null) return
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close()
+      else if (e.key === 'ArrowRight') step(1)
+      else if (e.key === 'ArrowLeft') step(-1)
+      else return
+      e.preventDefault()
+    }
+    window.addEventListener('keydown', onKey)
+
+    // Keep the page behind from scrolling while a photo is open.
+    const overflow = document.documentElement.style.overflow
+    document.documentElement.style.overflow = 'hidden'
+
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.documentElement.style.overflow = overflow
+    }
+  }, [open, close, step])
+
+  // Load the neighbours in the background so arrowing through is instant.
+  useEffect(() => {
+    if (open === null) return
+    for (const by of [1, -1]) {
+      const p = photos[(open + by + photos.length) % photos.length]
+      new Image().src = p.full
+    }
+  }, [open, photos])
+
+  const current = open === null ? null : photos[open]
+
+  return (
+    <>
+      <div className='gallery'>
+        <div className='gallery-grid'>
+          {photos.map((photo, i) => (
+            <button
+              key={photo.full}
+              type='button'
+              onClick={() => setOpen(i)}
+              className='gallery-item group relative block cursor-pointer overflow-hidden bg-rurikon-50'
+              style={
+                { '--ratio': photo.width / photo.height } as React.CSSProperties
+              }
+              aria-label={photo.file}
+            >
+              <img
+                src={photo.thumb}
+                alt={photo.file}
+                width={photo.width}
+                height={photo.height}
+                loading={i < 12 ? 'eager' : 'lazy'}
+                decoding='async'
+                className='absolute inset-0 h-full w-full object-cover'
+              />
+              <span className='absolute inset-0 bg-white opacity-0 transition-opacity duration-150 group-hover:opacity-25' />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {current && (
+        <div
+          role='dialog'
+          aria-modal='true'
+          aria-label={current.file}
+          onClick={close}
+          className='gallery-spotlight fixed inset-0 z-50 flex flex-col items-center justify-center bg-white/90 backdrop-blur-sm p-6 sm:p-12'
+        >
+          <img
+            key={current.full}
+            src={current.full}
+            alt={current.file}
+            width={current.width}
+            height={current.height}
+            onClick={(e) => e.stopPropagation()}
+            className='block h-auto max-h-[calc(100vh-7rem)] w-auto max-w-full cursor-default'
+          />
+          <p
+            onClick={(e) => e.stopPropagation()}
+            className='mt-3 cursor-default text-[11pt] text-rurikon-300'
+          >
+            {current.file}
+          </p>
+        </div>
+      )}
+    </>
+  )
+}

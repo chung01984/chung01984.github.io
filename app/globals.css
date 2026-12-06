@@ -528,7 +528,7 @@ div[data-codice-editor] {
    proportion to its width-to-height ratio (`--ratio`, set per photo), so the
    row fills the width exactly and nothing is cropped. Rows aim for
    `--row` tall; the last row keeps that height instead of stretching. */
-main:has(.gallery, .gallery-photo) {
+main:has(.gallery) {
   max-width: none;
 }
 .gallery {
@@ -552,5 +552,13 @@ main:has(.gallery, .gallery-photo) {
 @media (width >= 40rem) {
   .gallery-grid {
     --row: 160px;
+  }
+}
+.gallery-spotlight {
+  animation: gallery-fade 0.15s ease-out;
+}
+@keyframes gallery-fade {
+  from {
+    opacity: 0;
   }
 }
