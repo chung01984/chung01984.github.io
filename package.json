@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node --env-file-if-exists=.env.local scripts/fetch-fonts.mjs && node scripts/gallery.mjs && next dev",
-    "build": "node --env-file-if-exists=.env.local scripts/fetch-fonts.mjs && node scripts/gallery.mjs && next build && node scripts/og-extensions.mjs",
+    "dev": "node --env-file-if-exists=.env.local scripts/fetch-fonts.mjs && node scripts/resume.mjs && node scripts/gallery.mjs && next dev",
+    "build": "node --env-file-if-exists=.env.local scripts/fetch-fonts.mjs && node scripts/resume.mjs && node scripts/gallery.mjs && next build && node scripts/og-extensions.mjs",
     "lint": "next lint",
     "preview": "npx serve out"
   },

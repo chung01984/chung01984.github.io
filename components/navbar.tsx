@@ -54,6 +54,18 @@ export default function Navbar() {
         <li className='mobile:mt-6'>
           <ThemeToggle />
         </li>
+        <li className='mobile:mt-1'>
+          <a
+            href={(process.env.NEXT_PUBLIC_BASE_PATH || '') + '/Eujin%20C.%20-%20Resume.pdf'}
+            target='_blank'
+            rel='noopener noreferrer'
+            // Same look as the sepia toggle: body font, upright, small gray.
+            style={{ fontFamily: '"Times New Roman", Times, serif', fontStyle: 'normal' }}
+            className='whitespace-nowrap text-[10pt] text-rurikon-300 underline underline-offset-2 transition-colors hover:text-rurikon-600'
+          >
+            print résumé
+          </a>
+        </li>
       </ul>
     </nav>
   )

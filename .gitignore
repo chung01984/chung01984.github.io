@@ -53,3 +53,6 @@ AGENTS.md
 # gallery (made by scripts/gallery.mjs)
 /public/gallery-files/
 /app/gallery/_manifest.json
+
+# résumé copy (made by scripts/resume.mjs)
+/public/Eujin C. - Resume.pdf
