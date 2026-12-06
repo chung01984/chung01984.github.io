@@ -508,3 +508,49 @@ div[data-codice-editor] {
     font-feature-settings: var(--font-features);
   }
 }
+
+/* Pages can differ in width (the gallery is wider than text pages). Without
+   this, the browser would stretch the old and new snapshots to each other's
+   size mid-transition, making content zoom in or shrink. Both stay at their
+   real size, pinned to the top left, and only fade. */
+::view-transition-group(crossfade) {
+  animation: none;
+}
+::view-transition-old(crossfade),
+::view-transition-new(crossfade) {
+  inline-size: auto;
+  block-size: auto;
+  inset-inline-start: 0;
+}
+
+/* Gallery: photos laid out in rows of equal height, each at its own
+   proportions, like Google Photos. Within a row, each photo grows in
+   proportion to its width-to-height ratio (`--ratio`, set per photo), so the
+   row fills the width exactly and nothing is cropped. Rows aim for
+   `--row` tall; the last row keeps that height instead of stretching. */
+main:has(.gallery, .gallery-photo) {
+  max-width: none;
+}
+.gallery {
+  max-width: 1280px;
+}
+.gallery-grid {
+  --row: 140px;
+  --gap: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+.gallery-grid::after {
+  content: "";
+  flex-grow: 1000000;
+}
+.gallery-item {
+  flex: var(--ratio) 1 calc(var(--ratio) * var(--row));
+  aspect-ratio: var(--ratio);
+}
+@media (width >= 40rem) {
+  .gallery-grid {
+    --row: 160px;
+  }
+}
