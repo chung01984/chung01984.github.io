@@ -42,10 +42,10 @@ export default async function PhotoPage({
         height={p.height}
         className='block h-auto max-h-[80vh] w-auto max-w-full'
       />
-      <div className='mt-3 flex justify-between gap-6 text-[9pt] text-rurikon-300'>
+      <div className='mt-3 flex justify-between gap-6 text-[12pt] text-rurikon-300'>
         <span>{p.file}</span>
-        <Link href='/gallery' className='hover:text-rurikon-600'>
-          ← gallery
+        <Link href='/gallery' className='underline underline-offset-2 hover:text-rurikon-600'>
+          go back
         </Link>
       </div>
     </div>
