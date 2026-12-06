@@ -72,7 +72,7 @@ function ArticleList({
             <span className='block text-pretty text-rurikon-500 group-hover:text-rurikon-700 group-focus-visible:text-rurikon-700'>
               {item.title}
             </span>
-            <span className='text-[12pt] dot-leaders flex-1 text-rurikon-100 font-normal group-hover:text-rurikon-500 group-focus-visible:text-rurikon-500 transition-colors group-hover:transition-none leading-none' />
+            <span className='text-[14pt] dot-leaders flex-1 text-rurikon-100 font-normal group-hover:text-rurikon-500 group-focus-visible:text-rurikon-500 transition-colors group-hover:transition-none leading-none' />
             <time className='block text-rurikon-200 tabular-nums font-normal tracking-tighter group-hover:text-rurikon-500 group-focus-visible:text-rurikon-500 transition-colors group-hover:transition-none self-start'>
               {item.date}
             </time>

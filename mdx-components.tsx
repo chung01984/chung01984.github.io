@@ -1,5 +1,6 @@
 import type { MDXComponents } from 'mdx/types'
 import type { ReactNode } from 'react'
+import { Children, isValidElement } from 'react'
 
 import Link from 'next/link'
 import Image from 'next/image'
@@ -94,7 +95,20 @@ export const components: Record<
     )
   },
   strong: (props) => <strong className='font-bold' {...props} />,
-  p: (props) => <p className='mt-7 first:mt-0' {...props} />,
+  p: ({ children, ...props }) => {
+    // An image on a line of its own arrives wrapped in a paragraph. Images
+    // with a caption render a <figure>, which isn't allowed inside a <p>, so
+    // such a paragraph is left out and the image stands alone.
+    const kids = Children.toArray(children)
+    if (kids.length === 1 && isValidElement(kids[0]) && (kids[0].props as { src?: unknown }).src) {
+      return <>{children}</>
+    }
+    return (
+      <p className='mt-7 first:mt-0' {...props}>
+        {children}
+      </p>
+    )
+  },
   // The wrapper gives back the space that `text-box` trims off the quote, so
   // the text stays on the grid. See `.quote` in globals.css.
   blockquote: (props) => (
