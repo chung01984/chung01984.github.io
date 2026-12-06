@@ -1,4 +1,4 @@
-# ejkc03.github.io
+# chung01984.github.io
 
 My personal website, built as a static site and hosted on GitHub Pages.
 
