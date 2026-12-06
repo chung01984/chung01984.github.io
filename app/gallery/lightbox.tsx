@@ -31,7 +31,7 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
   const step = useCallback(
     (by: number) =>
       setOpen((i) =>
-        i === null ? i : (i + by + photos.length) % photos.length,
+        i === null ? i : Math.min(photos.length - 1, Math.max(0, i + by)),
       ),
     [photos.length],
   )
@@ -62,8 +62,8 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
   useEffect(() => {
     if (open === null) return
     for (const by of [1, -1]) {
-      const p = photos[(open + by + photos.length) % photos.length]
-      new Image().src = p.full
+      const p = photos[open + by]
+      if (p) new Image().src = p.full
     }
   }, [open, photos])
 
