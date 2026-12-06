@@ -4,6 +4,8 @@ import cn from 'clsx'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 
+import ThemeToggle from './theme-toggle'
+
 function Item(props: React.ComponentProps<typeof Link>) {
   const pathname = usePathname()
   const href = props.href
@@ -49,6 +51,9 @@ export default function Navbar() {
         <Item href='/articles'>Articles</Item>
         <Item href='/quotes'>Quotes</Item>
         <Item href='/other'>Other</Item>
+        <li className='mobile:mt-6'>
+          <ThemeToggle />
+        </li>
       </ul>
     </nav>
   )

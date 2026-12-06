@@ -189,8 +189,13 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang='en' className='overflow-x-hidden touch-manipulation'>
+    <html lang='en' suppressHydrationWarning className='overflow-x-hidden touch-manipulation'>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.theme==='sepia')document.documentElement.dataset.theme='sepia'}catch(e){}`,
+          }}
+        />
         {kyoto ? (
           <>
             {/* The nav is in Kyoto Italic on every page. */}
@@ -217,7 +222,7 @@ export default function RootLayout({
       <body
         className={cn(
           'w-full p-6 sm:p-12 md:p-24',
-          'text-[11pt] leading-6',
+          'text-[12pt] leading-6',
           'text-rurikon-500',
           'antialiased',
         )}

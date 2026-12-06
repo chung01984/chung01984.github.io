@@ -93,7 +93,7 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
                 decoding='async'
                 className='absolute inset-0 h-full w-full object-cover'
               />
-              <span className='absolute inset-0 bg-white opacity-0 transition-opacity duration-150 group-hover:opacity-25' />
+              <span className='absolute inset-0 bg-(--overlay) opacity-0 transition-opacity duration-150 group-hover:opacity-25' />
             </button>
           ))}
         </div>
@@ -105,7 +105,7 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
           aria-modal='true'
           aria-label={current.file}
           onClick={close}
-          className={`gallery-spotlight ${closing ? 'gallery-spotlight-closing' : ''} fixed inset-0 z-50 flex flex-col items-center justify-center bg-white/50 backdrop-blur-xs p-6 sm:p-12`}
+          className={`gallery-spotlight ${closing ? 'gallery-spotlight-closing' : ''} fixed inset-0 z-50 flex flex-col items-center justify-center bg-(--overlay)/50 backdrop-blur-xs p-6 sm:p-12`}
         >
           <img
             key={current.full}
@@ -118,7 +118,7 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
           />
           <p
             onClick={(e) => e.stopPropagation()}
-            className='mt-3 cursor-default text-[11pt] text-rurikon-300'
+            className='mt-3 cursor-default text-[12pt] text-(--overlay-text)'
           >
             {current.file}
           </p>

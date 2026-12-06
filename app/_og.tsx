@@ -100,7 +100,7 @@ export function OgCard(props: OgCardProps) {
   return hasKyoto ? <KyotoCard {...props} /> : <FallbackCard {...props} />
 }
 
-const INK = '#525256'
+const INK = '#000000'
 const QUOTE = '#8e8e93'
 const MARK = '#e8e8ea'
 const QUIET = '#8e8e93'
@@ -192,7 +192,7 @@ function KyotoCard({
             marginTop: 36,
             fontSize: 30,
             lineHeight: 1,
-            color: '#525256',
+            color: '#000000',
           }}
         >
           {author ? (
@@ -234,7 +234,7 @@ function FallbackCard({ title, description, arrow, chinese }: OgCardProps) {
           fontSize: 82,
           fontWeight: 500,
           fontStyle: 'italic',
-          color: '#525256',
+          color: '#000000',
           lineHeight: 1.3,
           maxWidth: 1000,
           textWrap: 'pretty',
@@ -249,7 +249,7 @@ function FallbackCard({ title, description, arrow, chinese }: OgCardProps) {
         <div
           style={{
             fontSize: 42,
-            color: '#525256',
+            color: '#000000',
             marginTop: 36,
             maxWidth: 900,
             lineHeight: 1.5,

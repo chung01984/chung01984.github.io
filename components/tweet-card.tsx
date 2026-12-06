@@ -24,8 +24,8 @@ export function Card({
         className='m-0 w-full aspect-[1.9/1] object-cover border-b border-rurikon-border'
       />
       <p className='m-4 mt-3 mb-1 font-semibold'>{title}</p>
-      <p className='m-4 mb-2 mt-1 opacity-80 text-[11pt]'>{desc}</p>
-      <p className='m-4 mt-1 mb-3 text-rurikon-200 text-[11pt] transition-colors group-hover:text-rurikon-300'>
+      <p className='m-4 mb-2 mt-1 opacity-80 text-[12pt]'>{desc}</p>
+      <p className='m-4 mt-1 mb-3 text-rurikon-200 text-[12pt] transition-colors group-hover:text-rurikon-300'>
         {link}
       </p>
     </a>

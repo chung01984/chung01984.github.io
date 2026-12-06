@@ -169,7 +169,7 @@ export const components: Record<
 
       return (
         <code
-          className='inline shiki css-variables text-[11pt]'
+          className='inline shiki css-variables text-[12pt]'
           dangerouslySetInnerHTML={{ __html: code }}
         />
       )

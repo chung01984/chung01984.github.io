@@ -9,7 +9,7 @@ export function Quote({ by, from, children }) {
   return (
     <div className='mt-8 first:mt-0 border-l border-rurikon-500 pl-4 mobile:-ml-6 mobile:pl-6 sm:-ml-8 sm:pl-8 md:-ml-12 md:pl-12 italic text-rurikon-500'>
       <span className='block'>{children}</span>
-      <span className='block mt-2 not-italic text-[9pt] text-rurikon-300'>
+      <span className='block mt-2 not-italic text-[10pt] text-rurikon-300'>
         — {by}{from ? <>, <cite className='not-italic'>{from}</cite></> : null}
       </span>
     </div>

@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Logo from '@/components/logo'
 import { alternates } from '@/app/_site'
 import ul from '@/assets/images/logos/ul.svg'
 import cg from '@/assets/images/logos/cg.svg'
@@ -10,11 +11,11 @@ export const metadata = {
 
 <div className='space-y-14'>
   <section>
-    <Image src={ul} alt='UL' className='h-8 w-auto max-w-32' />
+    <Logo file='assets/images/logos/ul.svg' alt='UL' />
     <p className='mt-4'>At UL Solutions, I managed certification projects: coordinating schedules, testing, and communication with clients. I guided them through the test procedures, data sheets, and technical reports that supported their certification. My work was focused on access control panels, surveillance cameras, and similar security equipment.</p>
   </section>
   <section>
-    <Image src={cg} alt={'C&G'} className='h-8 w-auto max-w-32' />
+    <Logo file='assets/images/logos/cg.svg' alt={'C&G'} />
     <p className='mt-4'>The company manufactured CNC plasma and oxy-fuel cutting machines for industrial suppliers such as Linde and Airgas. I supported the engineering team in the assembly of control panels, custom industrial cables, and motion hardware.</p>
   </section>
 </div>
