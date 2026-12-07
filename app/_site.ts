@@ -7,7 +7,7 @@ import path from 'path'
 // The site's public URL, used for canonical links, the feed and the sitemap.
 // Change it if you move to your own domain.
 export const SITE =
-  'https://ejkc03.github.io' + (process.env.NEXT_PUBLIC_BASE_PATH || '')
+  'https://euj.me' + (process.env.NEXT_PUBLIC_BASE_PATH || '')
 
 export const AUTHOR = {
   name: 'Eujin',
