@@ -48,7 +48,6 @@ export default function Navbar() {
         <Item href='/projects'>Projects</Item>
         <Item href='/gallery'>Gallery</Item>
         <Item href='/weblog'>Weblog</Item>
-        <Item href='/articles'>Articles</Item>
         <Item href='/quotes'>Quotes</Item>
         <Item href='/other'>Other</Item>
         <li className='mobile:mt-6'>

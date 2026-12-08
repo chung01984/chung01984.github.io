@@ -15,7 +15,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/work` },
     { url: `${SITE}/projects` },
     { url: `${SITE}/gallery` },
-    { url: `${SITE}/articles` },
     { url: `${SITE}/quotes` },
     { url: `${SITE}/other` },
     ...articles.map((article) => ({
