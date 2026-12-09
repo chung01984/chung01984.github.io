@@ -61,7 +61,7 @@ export default function Navbar() {
             style={{ fontFamily: '"Times New Roman", Times, serif', fontStyle: 'normal' }}
             className='whitespace-nowrap text-[10pt] text-rurikon-300 underline underline-offset-2 transition-colors hover:text-rurikon-600'
           >
-            print résumé
+            résumé
           </a>
         </li>
       </ul>
