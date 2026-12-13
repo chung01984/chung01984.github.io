@@ -616,7 +616,7 @@ html[data-theme="sepia"] {
 
 /* Highlight when text is selected with the mouse. */
 :root {
-  --selection: #e0e0e4;
+  --selection: #e8e8ea;
 }
 html[data-theme="sepia"] {
   --selection: #e6d3a3;
