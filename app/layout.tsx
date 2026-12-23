@@ -161,7 +161,7 @@ const kyotoFontFaces = kyoto
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    template: `%s - ${AUTHOR.name}`,
+    template: '%s',
     default: AUTHOR.name,
   },
   openGraph: { type: 'website', siteName: AUTHOR.name },

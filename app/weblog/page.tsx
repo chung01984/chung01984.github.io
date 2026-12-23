@@ -5,7 +5,7 @@ import path from 'path'
 import { alternates } from '@/app/_site'
 
 export const metadata = {
-  title: 'Weblog',
+  title: 'weblog',
   alternates: alternates('/weblog'),
 }
 
