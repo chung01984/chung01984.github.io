@@ -509,7 +509,7 @@ div[data-codice-editor] {
   }
 }
 
-/* Pages can differ in width (the gallery is wider than text pages). Without
+/* Pages can differ in width. Without
    this, the browser would stretch the old and new snapshots to each other's
    size mid-transition, making content zoom in or shrink. Both stay at their
    real size, pinned to the top left, and only fade. */
@@ -521,55 +521,6 @@ div[data-codice-editor] {
   inline-size: auto;
   block-size: auto;
   inset-inline-start: 0;
-}
-
-/* Gallery: photos laid out in rows of equal height, each at its own
-   proportions, like Google Photos. Within a row, each photo grows in
-   proportion to its width-to-height ratio (`--ratio`, set per photo), so the
-   row fills the width exactly and nothing is cropped. Rows aim for
-   `--row` tall; the last row keeps that height instead of stretching. */
-main:has(.gallery) {
-  max-width: none;
-}
-.gallery {
-  max-width: 1280px;
-}
-.gallery-grid {
-  --row: 140px;
-  --gap: 6px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--gap);
-}
-.gallery-grid::after {
-  content: "";
-  flex-grow: 1000000;
-}
-.gallery-item {
-  flex: var(--ratio) 1 calc(var(--ratio) * var(--row));
-  aspect-ratio: var(--ratio);
-}
-@media (width >= 40rem) {
-  .gallery-grid {
-    --row: 160px;
-  }
-}
-.gallery-spotlight {
-  animation: gallery-fade 0.15s ease-out;
-}
-@keyframes gallery-fade {
-  from {
-    opacity: 0;
-  }
-}
-.gallery-spotlight-closing {
-  animation: gallery-fade-out 0.15s ease-in forwards;
-  pointer-events: none;
-}
-@keyframes gallery-fade-out {
-  to {
-    opacity: 0;
-  }
 }
 
 /* Sepia mode (toggled by the "sepia" link under the tabs). Same black text,
@@ -601,17 +552,6 @@ html.theme-fading *::after {
     color 0.4s ease,
     border-color 0.4s ease,
     text-decoration-color 0.4s ease !important;
-}
-
-/* Gallery hover tint and spotlight backdrop: white in white mode, black in
-   sepia. --overlay-text is the file name shown under an open photo. */
-:root {
-  --overlay: #ffffff;
-  --overlay-text: var(--color-rurikon-300);
-}
-html[data-theme="sepia"] {
-  --overlay: #000000;
-  --overlay-text: color-mix(in srgb, var(--background) 80%, transparent);
 }
 
 /* Highlight when text is selected with the mouse. */
