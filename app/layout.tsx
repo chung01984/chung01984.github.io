@@ -10,6 +10,7 @@ import path from 'path'
 import 'katex/dist/katex.min.css'
 
 import Navbar from '@/components/navbar'
+import ThemeToggle from '@/components/theme-toggle'
 import { AUTHOR, SITE } from './_site'
 import './globals.css'
 
@@ -238,6 +239,9 @@ export default function RootLayout({
               </article>
             </ViewTransition>
           </main>
+        </div>
+        <div className='fixed top-6 left-6 mobile:left-auto mobile:right-6 z-40'>
+          <ThemeToggle />
         </div>
         {/* Who the site is about, for search engines and agents. */}
         <script
