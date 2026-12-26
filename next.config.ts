@@ -19,7 +19,6 @@ export default withMDX()({
   agentRules: false,
   turbopack: {},
   experimental: {
-    viewTransition: true,
     mdxRs: {
       mdxType: 'gfm',
     },
