@@ -6,6 +6,7 @@ import { ViewTransition } from 'react'
 import cn from 'clsx'
 import { existsSync, readFileSync } from 'fs'
 import localFont from 'next/font/local'
+import { STIX_Two_Text } from 'next/font/google'
 import path from 'path'
 import 'katex/dist/katex.min.css'
 
@@ -22,6 +23,13 @@ import './globals.css'
 // `adjustFontFallback: false` is required: a generated fallback face between
 // the core and extended families would draw extended characters instead of
 // the real font. Text stays invisible until the font arrives (`block`).
+
+const stix = STIX_Two_Text({
+  subsets: ['latin', 'latin-ext'],
+  style: ['normal', 'italic'],
+  display: 'block',
+  adjustFontFallback: false,
+})
 
 const sansCore = localFont({
   src: './_fonts/subset/inter-core.woff2',
@@ -212,6 +220,7 @@ export default function RootLayout({
         ) : null}
         <style>{`:root {
   --sans: ${sansCore.style.fontFamily}, ${sansExt.style.fontFamily};
+  --stix: ${stix.style.fontFamily};
   --serif: ${kyoto ? 'Kyoto, ' : ''}${serifCore.style.fontFamily}, ${serifExt.style.fontFamily};
   --mono: ${monoCore.style.fontFamily}, ${monoExt.style.fontFamily};
   --zh: ${kyoto ? 'KyotoLatin, ' : ''}ShudSerifSC;${

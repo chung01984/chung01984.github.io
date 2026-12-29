@@ -36,7 +36,7 @@ export default function ThemeToggle() {
       type='button'
       onClick={toggle}
       // Same look as the social links on About: body font, upright, 9pt gray.
-      style={{ fontFamily: '"Times New Roman", Times, serif', fontStyle: 'normal' }}
+      style={{ fontFamily: 'var(--stix), "Times New Roman", Times, serif', fontStyle: 'normal' }}
       className='cursor-pointer text-[10pt] text-rurikon-300 underline underline-offset-2 transition-colors hover:text-rurikon-600'
     >
       {sepia ? 'white' : 'sepia'}

@@ -91,7 +91,7 @@
 
 body {
   font-synthesis: none;
-  font-family: "Times New Roman", Times, serif;
+  font-family: var(--stix), "Times New Roman", Times, serif;
   font-variant: common-ligatures contextual;
   text-decoration-skip-ink: auto;
   text-spacing-trim: space-first;
@@ -111,13 +111,13 @@ i,
 em,
 blockquote,
 .sidenote {
-  font-family: "Times New Roman", Times, serif;
+  font-family: var(--stix), "Times New Roman", Times, serif;
   font-style: italic;
 }
 
 /* The tabs keep the site's own italic serif. */
 nav {
-  font-family: "Times New Roman", Times, serif;
+  font-family: var(--stix), "Times New Roman", Times, serif;
   /* PP Kyoto has real upright and italic styles. The open-source fallback
      only has an italic, declared as its normal style, so it looks the same
      either way (see app/layout.tsx). */
@@ -213,7 +213,7 @@ blockquote {
   width: 2.75em;
   margin-right: 0.75em;
   text-align: right;
-  font-family: "Times New Roman", Times, serif;
+  font-family: var(--stix), "Times New Roman", Times, serif;
   font-style: normal;
   font-weight: inherit;
   font-variant-numeric: tabular-nums;
