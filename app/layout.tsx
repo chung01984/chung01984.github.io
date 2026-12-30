@@ -11,7 +11,6 @@ import path from 'path'
 import 'katex/dist/katex.min.css'
 
 import Navbar from '@/components/navbar'
-import ThemeToggle from '@/components/theme-toggle'
 import { AUTHOR, SITE } from './_site'
 import './globals.css'
 
@@ -200,11 +199,6 @@ export default function RootLayout({
   return (
     <html lang='en' suppressHydrationWarning className='overflow-x-hidden touch-manipulation'>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.theme==='dark')document.documentElement.dataset.theme='dark'}catch(e){}`,
-          }}
-        />
         {kyoto ? (
           <>
             {/* The nav is in Kyoto Italic on every page. */}
@@ -248,9 +242,6 @@ export default function RootLayout({
               </article>
             </ViewTransition>
           </main>
-        </div>
-        <div className='fixed top-6 left-6 mobile:left-auto mobile:right-6 z-40'>
-          <ThemeToggle />
         </div>
         {/* Who the site is about, for search engines and agents. */}
         <script

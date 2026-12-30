@@ -56,12 +56,12 @@
   --color-rurikon-200: #8e8e93;
   --color-rurikon-300: #8e8e93;
   --color-rurikon-400: #8e8e93;
-  --color-rurikon-500: #000000;
-  --color-rurikon-600: #000000;
-  --color-rurikon-700: #000000;
-  --color-rurikon-800: #000000;
-  --color-rurikon-900: #000000;
-  --color-rurikon-950: #000000;
+  --color-rurikon-500: #4A4A4A;
+  --color-rurikon-600: #4A4A4A;
+  --color-rurikon-700: #4A4A4A;
+  --color-rurikon-800: #4A4A4A;
+  --color-rurikon-900: #4A4A4A;
+  --color-rurikon-950: #4A4A4A;
 
   --color-rurikon-border: #e8e8ea;
 
@@ -81,7 +81,7 @@
 }
 
 :root {
-  --background: #ffffff;
+  --background: #F2F0EF;
 }
 
 :root {
@@ -523,43 +523,9 @@ div[data-codice-editor] {
   inset-inline-start: 0;
 }
 
-/* Sepia mode (toggled by the "sepia" link under the tabs). Same black text,
-   a warm paper background, and grays/lines warmed to match. */
-html[data-theme="dark"] {
-  --background: #39393b;
-  --color-rurikon-50: #434345;
-  --color-rurikon-100: #4d4d4f;
-  --color-rurikon-200: #6e6e71;
-  --color-rurikon-300: #8f8f93;
-  --color-rurikon-400: #a6a6aa;
-  --color-rurikon-border: #4e4e50;
-  --color-rurikon-500: #c4c4c8;
-  --color-rurikon-600: #dadade;
-  --color-rurikon-700: #e2e2e6;
-  --color-rurikon-800: #e9e9ed;
-  --color-rurikon-900: #c4c4c8;
-  --color-rurikon-950: #c4c4c8;
-}
-
-/* While switching between white and sepia, every color eases over 0.4s.
-   The class is added only for the switch, so hovers stay instant. */
-html.theme-fading,
-html.theme-fading *,
-html.theme-fading *::before,
-html.theme-fading *::after {
-  transition:
-    background-color 0.4s ease,
-    color 0.4s ease,
-    border-color 0.4s ease,
-    text-decoration-color 0.4s ease !important;
-}
-
 /* Highlight when text is selected with the mouse. */
 :root {
   --selection: #e8e8ea;
-}
-html[data-theme="dark"] {
-  --selection: #52525b;
 }
 
 /* Fade the whole page in on first load. If the animation does not run
