@@ -537,8 +537,8 @@ html[data-theme="dark"] {
   --color-rurikon-600: #dadade;
   --color-rurikon-700: #e2e2e6;
   --color-rurikon-800: #e9e9ed;
-  --color-rurikon-900: #eeeef2;
-  --color-rurikon-950: #f4f4f7;
+  --color-rurikon-900: #c4c4c8;
+  --color-rurikon-950: #c4c4c8;
 }
 
 /* While switching between white and sepia, every color eases over 0.4s.
