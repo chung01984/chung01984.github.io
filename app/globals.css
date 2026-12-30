@@ -525,20 +525,20 @@ div[data-codice-editor] {
 
 /* Sepia mode (toggled by the "sepia" link under the tabs). Same black text,
    a warm paper background, and grays/lines warmed to match. */
-html[data-theme="sepia"] {
-  --background: #f4ecd8;
-  --color-rurikon-50: #ebe1c8;
-  --color-rurikon-100: #e0d4b8;
-  --color-rurikon-200: #8a7f6c;
-  --color-rurikon-300: #8a7f6c;
-  --color-rurikon-400: #8a7f6c;
-  --color-rurikon-border: #e0d4b8;
-  --color-rurikon-500: #3b2f22;
-  --color-rurikon-600: #3b2f22;
-  --color-rurikon-700: #3b2f22;
-  --color-rurikon-800: #3b2f22;
-  --color-rurikon-900: #3b2f22;
-  --color-rurikon-950: #3b2f22;
+html[data-theme="dark"] {
+  --background: #39393b;
+  --color-rurikon-50: #434345;
+  --color-rurikon-100: #4d4d4f;
+  --color-rurikon-200: #6e6e71;
+  --color-rurikon-300: #8f8f93;
+  --color-rurikon-400: #a6a6aa;
+  --color-rurikon-border: #4e4e50;
+  --color-rurikon-500: #c4c4c8;
+  --color-rurikon-600: #dadade;
+  --color-rurikon-700: #e2e2e6;
+  --color-rurikon-800: #e9e9ed;
+  --color-rurikon-900: #eeeef2;
+  --color-rurikon-950: #f4f4f7;
 }
 
 /* While switching between white and sepia, every color eases over 0.4s.
@@ -558,8 +558,8 @@ html.theme-fading *::after {
 :root {
   --selection: #e8e8ea;
 }
-html[data-theme="sepia"] {
-  --selection: #e6d3a3;
+html[data-theme="dark"] {
+  --selection: #52525b;
 }
 
 /* Fade the whole page in on first load. If the animation does not run

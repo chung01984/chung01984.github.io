@@ -202,7 +202,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.theme==='sepia')document.documentElement.dataset.theme='sepia'}catch(e){}`,
+            __html: `try{if(localStorage.theme==='dark')document.documentElement.dataset.theme='dark'}catch(e){}`,
           }}
         />
         {kyoto ? (
