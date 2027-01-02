@@ -56,12 +56,12 @@
   --color-rurikon-200: #8e8e93;
   --color-rurikon-300: #8e8e93;
   --color-rurikon-400: #8e8e93;
-  --color-rurikon-500: #4A4A4A;
-  --color-rurikon-600: #4A4A4A;
-  --color-rurikon-700: #4A4A4A;
-  --color-rurikon-800: #4A4A4A;
-  --color-rurikon-900: #4A4A4A;
-  --color-rurikon-950: #4A4A4A;
+  --color-rurikon-500: #000000;
+  --color-rurikon-600: #000000;
+  --color-rurikon-700: #000000;
+  --color-rurikon-800: #000000;
+  --color-rurikon-900: #000000;
+  --color-rurikon-950: #000000;
 
   --color-rurikon-border: #e8e8ea;
 
@@ -81,7 +81,7 @@
 }
 
 :root {
-  --background: #F2F0EF;
+  --background: #F5F5F5;
 }
 
 :root {
