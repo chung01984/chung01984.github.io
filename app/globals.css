@@ -51,19 +51,19 @@
 }
 
 @theme {
-  --color-rurikon-50: #f5f5f6;
-  --color-rurikon-100: #e8e8ea;
-  --color-rurikon-200: #8e8e93;
-  --color-rurikon-300: #8e8e93;
-  --color-rurikon-400: #8e8e93;
-  --color-rurikon-500: #000000;
-  --color-rurikon-600: #000000;
-  --color-rurikon-700: #000000;
-  --color-rurikon-800: #000000;
-  --color-rurikon-900: #000000;
-  --color-rurikon-950: #000000;
+  --color-rurikon-50: #F2F0EF;
+  --color-rurikon-100: #DAD4D2;
+  --color-rurikon-200: #A99D97;
+  --color-rurikon-300: #756761;
+  --color-rurikon-400: #574D48;
+  --color-rurikon-500: #3A3430;
+  --color-rurikon-600: #3A3430;
+  --color-rurikon-700: #3A3430;
+  --color-rurikon-800: #3A3430;
+  --color-rurikon-900: #3A3430;
+  --color-rurikon-950: #3A3430;
 
-  --color-rurikon-border: #e8e8ea;
+  --color-rurikon-border: #DAD4D2;
 
   --font-sans:
     var(--sans), -apple-system, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
@@ -81,7 +81,7 @@
 }
 
 :root {
-  --background: #F5F5F5;
+  --background: #F2F0EF;
 }
 
 :root {
@@ -525,7 +525,7 @@ div[data-codice-editor] {
 
 /* Highlight when text is selected with the mouse. */
 :root {
-  --selection: #e8e8ea;
+  --selection: #DAD4D2;
 }
 
 /* Fade the whole page in on first load. If the animation does not run
